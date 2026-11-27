@@ -1,6 +1,6 @@
 # Resiliência, Vulnerabilidade e Dinâmica Temporal de Queda no Ecossistema Open-Source (PyPI)
 
-Projeto Final da disciplina de **Ciência das Redes** — **UTFPR (Campus Curitiba)**  
+Projeto Final da disciplina de **Ciência das Redes** — **UTFPR**  
 **Docente:** Prof. Ricardo Lüders  
 **Autores:** Bruno Correa Borges da Silva & Pedro Henrique Vogt Verolla  
 
