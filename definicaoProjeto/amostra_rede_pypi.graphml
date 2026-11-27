@@ -1,0 +1,836 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="node" attr.name="summary" attr.type="string" />
+  <key id="d1" for="node" attr.name="license" attr.type="string" />
+  <key id="d0" for="node" attr.name="downloads" attr.type="long" />
+  <graph edgedefault="directed">
+    <node id="boto3">
+      <data key="d0">2672326221</data>
+      <data key="d1">Apache-2.0</data>
+      <data key="d2">The AWS SDK for Python (Boto3)</data>
+    </node>
+    <node id="botocore">
+      <data key="d0">998168260</data>
+      <data key="d1">Apache-2.0</data>
+      <data key="d2">Low-level, data-driven core of boto 3.</data>
+    </node>
+    <node id="jmespath">
+      <data key="d0">588581578</data>
+      <data key="d1">MIT</data>
+      <data key="d2">JSON Matching Expressions</data>
+    </node>
+    <node id="s3transfer">
+      <data key="d0">731152180</data>
+      <data key="d1">Apache License 2.0</data>
+      <data key="d2">An Amazon S3 Transfer Manager</data>
+    </node>
+    <node id="packaging">
+      <data key="d0">1804970966</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Core utilities for Python packages</data>
+    </node>
+    <node id="typing-extensions">
+      <data key="d0">1703924604</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Backported and Experimental Type Hints for Python 3.9+</data>
+    </node>
+    <node id="certifi">
+      <data key="d0">1630254774</data>
+      <data key="d1">MPL-2.0</data>
+      <data key="d2">Python package for providing Mozilla's CA Bundle.</data>
+    </node>
+    <node id="idna">
+      <data key="d0">1620688013</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Internationalized Domain Names in Applications (IDNA)</data>
+    </node>
+    <node id="urllib3">
+      <data key="d0">1563148806</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">HTTP library with thread-safe connection pooling, file post, and more.</data>
+    </node>
+    <node id="brotli" />
+    <node id="brotlicffi" />
+    <node id="backports-zstd" />
+    <node id="charset-normalizer">
+      <data key="d0">1450738525</data>
+      <data key="d1">MIT</data>
+      <data key="d2">The Real First Universal Charset Detector. Open, modern and actively maintained </data>
+    </node>
+    <node id="requests">
+      <data key="d0">1442443869</data>
+      <data key="d1">Apache-2.0</data>
+      <data key="d2">Python HTTP for Humans.</data>
+    </node>
+    <node id="charset_normalizer" />
+    <node id="cryptography">
+      <data key="d0">1317045984</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">cryptography is a package which provides cryptographic recipes and primitives to</data>
+    </node>
+    <node id="cffi">
+      <data key="d0">1189919852</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Foreign Function Interface for Python calling C code.</data>
+    </node>
+    <node id="pycparser">
+      <data key="d0">1132465945</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">C parser in Python</data>
+    </node>
+    <node id="pluggy">
+      <data key="d0">1167881064</data>
+      <data key="d1">MIT</data>
+      <data key="d2">plugin and hook calling mechanisms for python</data>
+    </node>
+    <node id="pyyaml">
+      <data key="d0">1150102481</data>
+      <data key="d1">MIT</data>
+      <data key="d2">YAML parser and emitter for Python</data>
+    </node>
+    <node id="pygments">
+      <data key="d0">1127020755</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Pygments is a syntax highlighting package written in Python.</data>
+    </node>
+    <node id="python-dateutil">
+      <data key="d0">1126142541</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Extensions to the standard Python datetime module</data>
+    </node>
+    <node id="tzdata">
+      <data key="d0">574947834</data>
+      <data key="d1">Apache-2.0</data>
+      <data key="d2">Provider of IANA time zone data</data>
+    </node>
+    <node id="six">
+      <data key="d0">1096144423</data>
+      <data key="d1">MIT</data>
+      <data key="d2">Python 2 and 3 compatibility utilities</data>
+    </node>
+    <node id="setuptools">
+      <data key="d0">1090102299</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Most extensible Python build backend with support for C/C++ extension modules</data>
+    </node>
+    <node id="pytest-perf" />
+    <node id="jaraco.develop" />
+    <node id="importlib_metadata" />
+    <node id="tomli" />
+    <node id="pytest-ruff" />
+    <node id="ruff">
+      <data key="d0">396472971</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">An extremely fast Python linter and code formatter, written in Rust.</data>
+    </node>
+    <node id="pytest-mypy" />
+    <node id="pydantic">
+      <data key="d0">1070556738</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Data validation using Python type hints</data>
+    </node>
+    <node id="annotated-types">
+      <data key="d0">928756916</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Reusable constraint types to use with typing.Annotated</data>
+    </node>
+    <node id="pydantic-core">
+      <data key="d0">1046454887</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Core functionality for Pydantic validation and serialization</data>
+    </node>
+    <node id="typing-inspection">
+      <data key="d0">899117357</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Runtime typing introspection tools</data>
+    </node>
+    <node id="click">
+      <data key="d0">1027608772</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Composable command line interface toolkit</data>
+    </node>
+    <node id="numpy">
+      <data key="d0">1025805630</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Fundamental package for array computing in Python</data>
+    </node>
+    <node id="anyio">
+      <data key="d0">963847386</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">High-level concurrency and networking framework on top of asyncio or Trio</data>
+    </node>
+    <node id="exceptiongroup" />
+    <node id="typing_extensions" />
+    <node id="pytest">
+      <data key="d0">925782795</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">pytest: simple powerful testing with Python</data>
+    </node>
+    <node id="colorama">
+      <data key="d0">288885263</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Cross-platform colored terminal text.</data>
+    </node>
+    <node id="iniconfig">
+      <data key="d0">921191155</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">brain-dead simple config-ini parsing</data>
+    </node>
+    <node id="asynctest" />
+    <node id="h11">
+      <data key="d0">892310414</data>
+      <data key="d1">MIT</data>
+      <data key="d2">A pure-Python, bring-your-own-I/O implementation of HTTP/1.1</data>
+    </node>
+    <node id="attrs">
+      <data key="d0">844210094</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Classes Without Boilerplate</data>
+    </node>
+    <node id="markupsafe">
+      <data key="d0">816280940</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Safely add untrusted strings to HTML/XML markup.</data>
+    </node>
+    <node id="httpx">
+      <data key="d0">753211440</data>
+      <data key="d1">BSD-3-Clause</data>
+      <data key="d2">The next generation HTTP client.</data>
+    </node>
+    <node id="httpcore">
+      <data key="d0">749643859</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">A minimal low-level HTTP client.</data>
+    </node>
+    <node id="protobuf">
+      <data key="d0">726176210</data>
+      <data key="d1">3-Clause BSD License</data>
+      <data key="d2" />
+    </node>
+    <node id="python-dotenv">
+      <data key="d0">719745460</data>
+      <data key="d1">BSD-3-Clause</data>
+      <data key="d2">Read key-value pairs from a .env file and set them as environment variables</data>
+    </node>
+    <node id="pyjwt">
+      <data key="d0">717632501</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">JSON Web Token implementation in Python</data>
+    </node>
+    <node id="jinja2">
+      <data key="d0">676105807</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">A very fast and expressive template engine.</data>
+    </node>
+    <node id="pandas">
+      <data key="d0">668774916</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Powerful data structures for data analysis, time series, and statistics</data>
+    </node>
+    <node id="aiobotocore">
+      <data key="d0">661062014</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Async client for aws services using botocore and aiohttp</data>
+    </node>
+    <node id="aiohttp">
+      <data key="d0">544736474</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Async http client/server framework (asyncio)</data>
+    </node>
+    <node id="aioitertools" />
+    <node id="multidict">
+      <data key="d0">556032554</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">multidict implementation</data>
+    </node>
+    <node id="wrapt">
+      <data key="d0">455669990</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Module for decorators, wrappers and monkey patching.</data>
+    </node>
+    <node id="starlette">
+      <data key="d0">653661162</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">The little ASGI library that shines.</data>
+    </node>
+    <node id="opentelemetry-api">
+      <data key="d0">649967006</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">OpenTelemetry Python API</data>
+    </node>
+    <node id="platformdirs">
+      <data key="d0">648842912</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">A small Python package for determining appropriate platform-specific dirs, e.g. </data>
+    </node>
+    <node id="pillow">
+      <data key="d0">643243505</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Python Imaging Library (fork)</data>
+    </node>
+    <node id="psutil">
+      <data key="d0">352457256</data>
+      <data key="d1">BSD-3-Clause</data>
+      <data key="d2">Cross-platform lib for process and system monitoring.</data>
+    </node>
+    <node id="uvicorn">
+      <data key="d0">616894956</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">The lightning-fast ASGI server.</data>
+    </node>
+    <node id="uvloop">
+      <data key="d0">280953133</data>
+      <data key="d1">MIT License</data>
+      <data key="d2">Fast implementation of asyncio event loop on top of libuv</data>
+    </node>
+    <node id="pathspec">
+      <data key="d0">612399445</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Utility library for gitignore style pattern matching of file paths.</data>
+    </node>
+    <node id="rpds-py">
+      <data key="d0">612139447</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Python bindings to Rust's persistent data structures (rpds)</data>
+    </node>
+    <node id="fsspec">
+      <data key="d0">609030610</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">File-system specification</data>
+    </node>
+    <node id="zstandard" />
+    <node id="jsonschema">
+      <data key="d0">598539423</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">An implementation of JSON Schema validation for Python</data>
+    </node>
+    <node id="jsonschema-specifications">
+      <data key="d0">562630693</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">The JSON Schema meta-schemas and vocabularies, exposed as a Registry</data>
+    </node>
+    <node id="referencing">
+      <data key="d0">566430819</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">JSON Referencing + Python</data>
+    </node>
+    <node id="filelock">
+      <data key="d0">595937898</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">A platform independent file lock.</data>
+    </node>
+    <node id="tomlkit">
+      <data key="d0">565037507</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Style preserving TOML library</data>
+    </node>
+    <node id="markdown-it-py">
+      <data key="d0">546655802</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Python port of markdown-it. Markdown parsing, done right!</data>
+    </node>
+    <node id="mdurl">
+      <data key="d0">523473477</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Markdown URL utilities</data>
+    </node>
+    <node id="rich">
+      <data key="d0">546356936</data>
+      <data key="d1">MIT</data>
+      <data key="d2">Render rich text, tables, progress bars, syntax highlighting, markdown and more </data>
+    </node>
+    <node id="aiohappyeyeballs">
+      <data key="d0">474630624</data>
+      <data key="d1">PSF-2.0</data>
+      <data key="d2">Happy Eyeballs for asyncio</data>
+    </node>
+    <node id="aiosignal">
+      <data key="d0">476527133</data>
+      <data key="d1">Apache 2.0</data>
+      <data key="d2">aiosignal: a list of registered asynchronous callbacks</data>
+    </node>
+    <node id="async-timeout" />
+    <node id="frozenlist">
+      <data key="d0">490753544</data>
+      <data key="d1">Apache-2.0</data>
+      <data key="d2">A list-like structure which implements collections.abc.MutableSequence</data>
+    </node>
+    <node id="propcache">
+      <data key="d0">519223742</data>
+      <data key="d1">Apache-2.0</data>
+      <data key="d2">Accelerated property cache</data>
+    </node>
+    <node id="yarl">
+      <data key="d0">540070946</data>
+      <data key="d1">Apache-2.0</data>
+      <data key="d2">Yet another URL library</data>
+    </node>
+    <node id="aiodns" />
+    <node id="backports.zstd" />
+    <node id="pip">
+      <data key="d0">517082117</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">The PyPA recommended tool for installing Python packages.</data>
+    </node>
+    <node id="annotated-doc">
+      <data key="d0">508419147</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Document parameters, class attributes, return types, and variables inline, with </data>
+    </node>
+    <node id="websockets">
+      <data key="d0">507255617</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">An implementation of the WebSocket Protocol (RFC 6455 &amp; 7692)</data>
+    </node>
+    <node id="fastapi">
+      <data key="d0">506417450</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">FastAPI framework, high performance, easy to learn, fast to code, ready for prod</data>
+    </node>
+    <node id="googleapis-common-protos">
+      <data key="d0">497405873</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Common protobufs used in Google APIs</data>
+    </node>
+    <node id="pytz">
+      <data key="d0">495211887</data>
+      <data key="d1">MIT</data>
+      <data key="d2">World timezone definitions, modern and historical</data>
+    </node>
+    <node id="tqdm">
+      <data key="d0">481011472</data>
+      <data key="d1">MPL-2.0 AND MIT</data>
+      <data key="d2">Fast, Extensible Progress Meter</data>
+    </node>
+    <node id="pyasn1">
+      <data key="d0">478530370</data>
+      <data key="d1">BSD-2-Clause</data>
+      <data key="d2">Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208)</data>
+    </node>
+    <node id="sniffio">
+      <data key="d0">474035549</data>
+      <data key="d1">MIT OR Apache-2.0</data>
+      <data key="d2">Sniff out which async library your code is running under</data>
+    </node>
+    <node id="pydantic-settings">
+      <data key="d0">463559056</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Settings management using Pydantic</data>
+    </node>
+    <node id="python-multipart">
+      <data key="d0">442464422</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">A streaming multipart parser for Python</data>
+    </node>
+    <node id="google-auth">
+      <data key="d0">430311083</data>
+      <data key="d1">Apache 2.0</data>
+      <data key="d2">Google Authentication Library</data>
+    </node>
+    <node id="pyasn1-modules">
+      <data key="d0">396862529</data>
+      <data key="d1">BSD</data>
+      <data key="d2">A collection of ASN.1-based protocols modules</data>
+    </node>
+    <node id="grpcio">
+      <data key="d0">370169739</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">HTTP/2-based RPC framework</data>
+    </node>
+    <node id="pyarrow">
+      <data key="d0">429406703</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Python library for Apache Arrow</data>
+    </node>
+    <node id="trove-classifiers">
+      <data key="d0">418058349</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Canonical source for classifiers on PyPI (pypi.org).</data>
+    </node>
+    <node id="zipp">
+      <data key="d0">414687330</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Backport of pathlib-compatible object wrapper for zip files</data>
+    </node>
+    <node id="lxml">
+      <data key="d0">413464934</data>
+      <data key="d1">BSD-3-Clause</data>
+      <data key="d2">Powerful and Pythonic XML processing library combining libxml2/libxslt with the </data>
+    </node>
+    <node id="tenacity">
+      <data key="d0">407422649</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Retry code until it succeeds</data>
+    </node>
+    <node id="importlib-metadata">
+      <data key="d0">399808222</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Read metadata from Python packages</data>
+    </node>
+    <node id="sqlalchemy">
+      <data key="d0">394679025</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Database Abstraction Library</data>
+    </node>
+    <node id="jiter">
+      <data key="d0">393416416</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Fast iterable JSON parser.</data>
+    </node>
+    <node id="greenlet">
+      <data key="d0">392191455</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Lightweight in-process concurrent programming</data>
+    </node>
+    <node id="hatchling">
+      <data key="d0">382322969</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Modern, extensible Python build backend</data>
+    </node>
+    <node id="wheel">
+      <data key="d0">380282133</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Command line tool for manipulating wheel files</data>
+    </node>
+    <node id="pyparsing">
+      <data key="d0">376798447</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">pyparsing - Classes and methods to define and execute parsing grammars</data>
+    </node>
+    <node id="regex">
+      <data key="d0">367923635</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Alternative regular expression module, to replace re.</data>
+    </node>
+    <node id="truststore">
+      <data key="d0">367414711</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Verify certificates using native system trust stores</data>
+    </node>
+    <node id="scipy">
+      <data key="d0">365201508</data>
+      <data key="d1">Copyright (c) 2001-2002 Enthought, Inc. </data>
+      <data key="d2">Fundamental algorithms for scientific computing in Python</data>
+    </node>
+    <node id="ninja" />
+    <node id="grpcio-status">
+      <data key="d0">362579636</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Status proto mapping for gRPC</data>
+    </node>
+    <node id="openai">
+      <data key="d0">359077600</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">The official Python library for the openai API</data>
+    </node>
+    <node id="httpx2">
+      <data key="d0">353848370</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">The next generation HTTP client.</data>
+    </node>
+    <node id="httpcore2">
+      <data key="d0">353317458</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">A minimal low-level HTTP client.</data>
+    </node>
+    <node id="httpx2-jsfetch" />
+    <node id="watchfiles">
+      <data key="d0">353451654</data>
+      <data key="d1">MIT</data>
+      <data key="d2">Simple, modern and high performance file watching and code reload in python.</data>
+    </node>
+    <node id="pywin32" />
+    <node id="wmi" />
+    <node id="pyreadline3" />
+    <node id="google-api-core">
+      <data key="d0">347302268</data>
+      <data key="d1">Apache 2.0</data>
+      <data key="d2">Google API client core library</data>
+    </node>
+    <node id="proto-plus">
+      <data key="d0">289332986</data>
+      <data key="d1">Apache 2.0</data>
+      <data key="d2">Beautiful, Pythonic protocol buffers</data>
+    </node>
+    <node id="openpyxl">
+      <data key="d0">337652656</data>
+      <data key="d1">MIT</data>
+      <data key="d2">A Python library to read/write Excel 2010 xlsx/xlsm files</data>
+    </node>
+    <node id="et-xmlfile">
+      <data key="d0">335476325</data>
+      <data key="d1">MIT</data>
+      <data key="d2">An implementation of lxml.xmlfile for the standard library</data>
+    </node>
+    <node id="soupsieve">
+      <data key="d0">331809368</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">A modern CSS selector implementation for Beautiful Soup.</data>
+    </node>
+    <node id="distro">
+      <data key="d0">331229650</data>
+      <data key="d1">Apache License, Version 2.0</data>
+      <data key="d2">Distro - an OS platform information API</data>
+    </node>
+    <node id="opentelemetry-semantic-conventions">
+      <data key="d0">329926089</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">OpenTelemetry Semantic Conventions</data>
+    </node>
+    <node id="coverage">
+      <data key="d0">328644834</data>
+      <data key="d1">Apache-2.0</data>
+      <data key="d2">Code coverage measurement for Python</data>
+    </node>
+    <node id="opentelemetry-sdk">
+      <data key="d0">323709963</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">OpenTelemetry Python SDK</data>
+    </node>
+    <node id="beautifulsoup4">
+      <data key="d0">315709564</data>
+      <data key="d1">MIT License</data>
+      <data key="d2">Screen-scraping library</data>
+    </node>
+    <node id="shellingham">
+      <data key="d0">307930732</data>
+      <data key="d1">ISC License</data>
+      <data key="d2">Tool to Detect Surrounding Shell</data>
+    </node>
+    <node id="sse-starlette">
+      <data key="d0">302700566</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">SSE plugin for Starlette</data>
+    </node>
+    <node id="s3fs">
+      <data key="d0">302389652</data>
+      <data key="d1">BSD</data>
+      <data key="d2">Convenient Filesystem interface over S3</data>
+    </node>
+    <node id="mypy-extensions">
+      <data key="d0">299732231</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Type system extensions for programs checked with the mypy type checker.</data>
+    </node>
+    <node id="typer">
+      <data key="d0">293496192</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Typer, build great CLIs. Easy to code. Based on Python type hints.</data>
+    </node>
+    <node id="mcp">
+      <data key="d0">293023940</data>
+      <data key="d1">MIT</data>
+      <data key="d2">Model Context Protocol SDK</data>
+    </node>
+    <node id="mcp-types" />
+    <node id="wcwidth">
+      <data key="d0">283532049</data>
+      <data key="d1">Não informada</data>
+      <data key="d2">Measures the displayed width of unicode strings in a terminal</data>
+    </node>
+    <node id="pyopenssl" />
+    <edge source="boto3" target="botocore" />
+    <edge source="boto3" target="jmespath" />
+    <edge source="boto3" target="s3transfer" />
+    <edge source="botocore" target="jmespath" />
+    <edge source="botocore" target="python-dateutil" />
+    <edge source="botocore" target="urllib3" />
+    <edge source="s3transfer" target="botocore" />
+    <edge source="urllib3" target="brotli" />
+    <edge source="urllib3" target="brotlicffi" />
+    <edge source="urllib3" target="backports-zstd" />
+    <edge source="requests" target="charset_normalizer" />
+    <edge source="requests" target="idna" />
+    <edge source="requests" target="urllib3" />
+    <edge source="requests" target="certifi" />
+    <edge source="cryptography" target="cffi" />
+    <edge source="cryptography" target="typing-extensions" />
+    <edge source="cffi" target="pycparser" />
+    <edge source="python-dateutil" target="tzdata" />
+    <edge source="setuptools" target="pytest-perf" />
+    <edge source="setuptools" target="jaraco.develop" />
+    <edge source="setuptools" target="importlib_metadata" />
+    <edge source="setuptools" target="tomli" />
+    <edge source="setuptools" target="pytest-ruff" />
+    <edge source="setuptools" target="ruff" />
+    <edge source="setuptools" target="pytest-mypy" />
+    <edge source="pydantic" target="annotated-types" />
+    <edge source="pydantic" target="pydantic-core" />
+    <edge source="pydantic" target="typing-extensions" />
+    <edge source="pydantic" target="typing-inspection" />
+    <edge source="pydantic" target="tzdata" />
+    <edge source="pydantic-core" target="typing-extensions" />
+    <edge source="typing-inspection" target="typing-extensions" />
+    <edge source="anyio" target="exceptiongroup" />
+    <edge source="anyio" target="idna" />
+    <edge source="anyio" target="typing_extensions" />
+    <edge source="pytest" target="colorama" />
+    <edge source="pytest" target="exceptiongroup" />
+    <edge source="pytest" target="iniconfig" />
+    <edge source="pytest" target="packaging" />
+    <edge source="pytest" target="pluggy" />
+    <edge source="pytest" target="pygments" />
+    <edge source="pytest" target="tomli" />
+    <edge source="pytest" target="asynctest" />
+    <edge source="httpx" target="anyio" />
+    <edge source="httpx" target="certifi" />
+    <edge source="httpx" target="httpcore" />
+    <edge source="httpx" target="idna" />
+    <edge source="httpx" target="brotli" />
+    <edge source="httpx" target="brotlicffi" />
+    <edge source="httpcore" target="certifi" />
+    <edge source="httpcore" target="h11" />
+    <edge source="pyjwt" target="typing_extensions" />
+    <edge source="jinja2" target="markupsafe" />
+    <edge source="pandas" target="numpy" />
+    <edge source="pandas" target="python-dateutil" />
+    <edge source="pandas" target="tzdata" />
+    <edge source="aiobotocore" target="aiohttp" />
+    <edge source="aiobotocore" target="aioitertools" />
+    <edge source="aiobotocore" target="botocore" />
+    <edge source="aiobotocore" target="jmespath" />
+    <edge source="aiobotocore" target="multidict" />
+    <edge source="aiobotocore" target="python-dateutil" />
+    <edge source="aiobotocore" target="typing-extensions" />
+    <edge source="aiobotocore" target="wrapt" />
+    <edge source="aiohttp" target="aiohappyeyeballs" />
+    <edge source="aiohttp" target="aiosignal" />
+    <edge source="aiohttp" target="async-timeout" />
+    <edge source="aiohttp" target="attrs" />
+    <edge source="aiohttp" target="frozenlist" />
+    <edge source="aiohttp" target="multidict" />
+    <edge source="aiohttp" target="propcache" />
+    <edge source="aiohttp" target="typing_extensions" />
+    <edge source="aiohttp" target="yarl" />
+    <edge source="aiohttp" target="aiodns" />
+    <edge source="aiohttp" target="brotli" />
+    <edge source="aiohttp" target="brotlicffi" />
+    <edge source="aiohttp" target="backports.zstd" />
+    <edge source="starlette" target="anyio" />
+    <edge source="starlette" target="typing-extensions" />
+    <edge source="opentelemetry-api" target="typing-extensions" />
+    <edge source="pillow" target="psutil" />
+    <edge source="psutil" target="pywin32" />
+    <edge source="psutil" target="wheel" />
+    <edge source="psutil" target="wmi" />
+    <edge source="psutil" target="colorama" />
+    <edge source="psutil" target="pyreadline3" />
+    <edge source="uvicorn" target="click" />
+    <edge source="uvicorn" target="h11" />
+    <edge source="uvicorn" target="typing-extensions" />
+    <edge source="uvicorn" target="uvloop" />
+    <edge source="uvloop" target="pyopenssl" />
+    <edge source="fsspec" target="backports-zstd" />
+    <edge source="fsspec" target="zstandard" />
+    <edge source="jsonschema" target="attrs" />
+    <edge source="jsonschema" target="jsonschema-specifications" />
+    <edge source="jsonschema" target="referencing" />
+    <edge source="jsonschema" target="rpds-py" />
+    <edge source="jsonschema-specifications" target="referencing" />
+    <edge source="referencing" target="attrs" />
+    <edge source="referencing" target="rpds-py" />
+    <edge source="referencing" target="typing-extensions" />
+    <edge source="markdown-it-py" target="mdurl" />
+    <edge source="rich" target="markdown-it-py" />
+    <edge source="rich" target="pygments" />
+    <edge source="aiosignal" target="frozenlist" />
+    <edge source="aiosignal" target="typing-extensions" />
+    <edge source="yarl" target="idna" />
+    <edge source="yarl" target="multidict" />
+    <edge source="yarl" target="propcache" />
+    <edge source="fastapi" target="starlette" />
+    <edge source="fastapi" target="pydantic" />
+    <edge source="fastapi" target="typing-extensions" />
+    <edge source="fastapi" target="typing-inspection" />
+    <edge source="fastapi" target="annotated-doc" />
+    <edge source="fastapi" target="opentelemetry-api" />
+    <edge source="googleapis-common-protos" target="protobuf" />
+    <edge source="tqdm" target="colorama" />
+    <edge source="pydantic-settings" target="pydantic" />
+    <edge source="pydantic-settings" target="python-dotenv" />
+    <edge source="pydantic-settings" target="typing-extensions" />
+    <edge source="pydantic-settings" target="typing-inspection" />
+    <edge source="google-auth" target="pyasn1-modules" />
+    <edge source="google-auth" target="cryptography" />
+    <edge source="google-auth" target="aiohttp" />
+    <edge source="google-auth" target="grpcio" />
+    <edge source="pyasn1-modules" target="pyasn1" />
+    <edge source="grpcio" target="typing-extensions" />
+    <edge source="zipp" target="pytest-ruff" />
+    <edge source="zipp" target="pytest-mypy" />
+    <edge source="importlib-metadata" target="zipp" />
+    <edge source="importlib-metadata" target="pytest-ruff" />
+    <edge source="importlib-metadata" target="pytest-mypy" />
+    <edge source="sqlalchemy" target="typing-extensions" />
+    <edge source="hatchling" target="packaging" />
+    <edge source="hatchling" target="pathspec" />
+    <edge source="hatchling" target="pluggy" />
+    <edge source="hatchling" target="tomli" />
+    <edge source="hatchling" target="tomlkit" />
+    <edge source="hatchling" target="trove-classifiers" />
+    <edge source="wheel" target="packaging" />
+    <edge source="scipy" target="numpy" />
+    <edge source="scipy" target="ninja" />
+    <edge source="grpcio-status" target="protobuf" />
+    <edge source="grpcio-status" target="grpcio" />
+    <edge source="grpcio-status" target="googleapis-common-protos" />
+    <edge source="openai" target="anyio" />
+    <edge source="openai" target="httpx2" />
+    <edge source="openai" target="jiter" />
+    <edge source="openai" target="pydantic" />
+    <edge source="openai" target="sniffio" />
+    <edge source="openai" target="typing-extensions" />
+    <edge source="httpx2" target="anyio" />
+    <edge source="httpx2" target="httpcore2" />
+    <edge source="httpx2" target="httpx2-jsfetch" />
+    <edge source="httpx2" target="idna" />
+    <edge source="httpx2" target="truststore" />
+    <edge source="httpx2" target="typing-extensions" />
+    <edge source="httpx2" target="brotli" />
+    <edge source="httpx2" target="brotlicffi" />
+    <edge source="httpx2" target="backports-zstd" />
+    <edge source="httpcore2" target="h11" />
+    <edge source="httpcore2" target="truststore" />
+    <edge source="watchfiles" target="anyio" />
+    <edge source="google-api-core" target="googleapis-common-protos" />
+    <edge source="google-api-core" target="protobuf" />
+    <edge source="google-api-core" target="proto-plus" />
+    <edge source="google-api-core" target="google-auth" />
+    <edge source="google-api-core" target="requests" />
+    <edge source="google-api-core" target="opentelemetry-api" />
+    <edge source="google-api-core" target="grpcio" />
+    <edge source="google-api-core" target="grpcio-status" />
+    <edge source="proto-plus" target="protobuf" />
+    <edge source="openpyxl" target="et-xmlfile" />
+    <edge source="opentelemetry-semantic-conventions" target="opentelemetry-api" />
+    <edge source="opentelemetry-semantic-conventions" target="typing-extensions" />
+    <edge source="opentelemetry-sdk" target="opentelemetry-api" />
+    <edge source="opentelemetry-sdk" target="opentelemetry-semantic-conventions" />
+    <edge source="opentelemetry-sdk" target="typing-extensions" />
+    <edge source="beautifulsoup4" target="soupsieve" />
+    <edge source="beautifulsoup4" target="typing-extensions" />
+    <edge source="sse-starlette" target="starlette" />
+    <edge source="sse-starlette" target="anyio" />
+    <edge source="s3fs" target="aiobotocore" />
+    <edge source="s3fs" target="fsspec" />
+    <edge source="s3fs" target="aiohttp" />
+    <edge source="typer" target="shellingham" />
+    <edge source="typer" target="rich" />
+    <edge source="typer" target="annotated-doc" />
+    <edge source="typer" target="colorama" />
+    <edge source="mcp" target="anyio" />
+    <edge source="mcp" target="httpx2" />
+    <edge source="mcp" target="jsonschema" />
+    <edge source="mcp" target="mcp-types" />
+    <edge source="mcp" target="opentelemetry-api" />
+    <edge source="mcp" target="pydantic" />
+    <edge source="mcp" target="pyjwt" />
+    <edge source="mcp" target="python-multipart" />
+    <edge source="mcp" target="pywin32" />
+    <edge source="mcp" target="sse-starlette" />
+    <edge source="mcp" target="starlette" />
+    <edge source="mcp" target="typing-extensions" />
+    <edge source="mcp" target="typing-inspection" />
+    <edge source="mcp" target="uvicorn" />
+  </graph>
+</graphml>

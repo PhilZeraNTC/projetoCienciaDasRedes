@@ -1,0 +1,106 @@
+metrica,rank,node_id,valor,in_degree,upstream_dependents,upstream_pct,cve_count,downloads_30d,k_core
+In-Degree,1,typing-extensions,258.0,258,602,37.74,0,1703924604,7
+In-Degree,2,packaging,111.0,111,232,14.55,0,1804970966,7
+In-Degree,3,requests,102.0,102,224,14.04,8,1442443869,7
+In-Degree,4,pydantic,90.0,90,128,8.03,2,1070556738,7
+In-Degree,5,protobuf,80.0,80,128,8.03,5,726176210,7
+In-Degree,6,numpy,77.0,77,94,5.89,8,1025805630,7
+In-Degree,7,opentelemetry-api,67.0,67,152,9.53,2,649967006,7
+In-Degree,8,pyyaml,66.0,66,118,7.4,4,1150102481,7
+In-Degree,9,google-auth,57.0,57,76,4.76,0,430311083,7
+In-Degree,10,python-dateutil,52.0,52,136,8.53,0,1126142541,7
+In-Degree,11,grpcio,51.0,51,71,4.45,6,370169739,7
+In-Degree,12,google-api-core,51.0,51,56,3.51,0,347302268,7
+In-Degree,13,cryptography,48.0,48,154,9.66,24,1317045984,7
+In-Degree,14,click,47.0,47,97,6.08,0,1027608772,7
+In-Degree,15,urllib3,43.0,43,264,16.55,22,1563148806,7
+Alcance Transitivo,1,typing-extensions,602.0,258,602,37.74,0,1703924604,7
+Alcance Transitivo,2,idna,310.0,11,310,19.44,2,1620688013,5
+Alcance Transitivo,3,certifi,269.0,36,269,16.87,4,1630254774,7
+Alcance Transitivo,4,urllib3,264.0,43,264,16.55,22,1563148806,7
+Alcance Transitivo,5,packaging,232.0,111,232,14.55,0,1804970966,7
+Alcance Transitivo,6,charset-normalizer,230.0,6,230,14.42,0,1450738525,4
+Alcance Transitivo,7,requests,224.0,102,224,14.04,8,1442443869,7
+Alcance Transitivo,8,pycparser,195.0,1,195,12.23,0,1132465945,1
+Alcance Transitivo,9,cffi,194.0,16,194,12.16,0,1189919852,4
+Alcance Transitivo,10,exceptiongroup,167.0,12,167,10.47,0,235001851,5
+Alcance Transitivo,11,tzdata,167.0,17,167,10.47,0,574947834,5
+Alcance Transitivo,12,cryptography,154.0,48,154,9.66,24,1317045984,7
+Alcance Transitivo,13,opentelemetry-api,152.0,67,152,9.53,2,649967006,7
+Alcance Transitivo,14,python-dateutil,136.0,52,136,8.53,0,1126142541,7
+Alcance Transitivo,15,pydantic-core,129.0,8,129,8.09,0,1046454887,6
+PageRank Direcionado,1,typing-extensions,0.062879,258,602,37.74,0,1703924604,7
+PageRank Direcionado,2,numpy,0.011472,77,94,5.89,8,1025805630,7
+PageRank Direcionado,3,packaging,0.010756,111,232,14.55,0,1804970966,7
+PageRank Direcionado,4,protobuf,0.01055,80,128,8.03,5,726176210,7
+PageRank Direcionado,5,requests,0.010086,102,224,14.04,8,1442443869,7
+PageRank Direcionado,6,tzdata,0.009251,17,167,10.47,0,574947834,5
+PageRank Direcionado,7,opentelemetry-api,0.008375,67,152,9.53,2,649967006,7
+PageRank Direcionado,8,cryptography,0.008275,48,154,9.66,24,1317045984,7
+PageRank Direcionado,9,cffi,0.007972,16,194,12.16,0,1189919852,4
+PageRank Direcionado,10,pycparser,0.007124,1,195,12.23,0,1132465945,1
+PageRank Direcionado,11,urllib3,0.006624,43,264,16.55,22,1563148806,7
+PageRank Direcionado,12,pydantic,0.006214,90,128,8.03,2,1070556738,7
+PageRank Direcionado,13,certifi,0.006034,36,269,16.87,4,1630254774,7
+PageRank Direcionado,14,python-dateutil,0.005857,52,136,8.53,0,1126142541,7
+PageRank Direcionado,15,idna,0.005185,11,310,19.44,2,1620688013,5
+HITS Authority,1,typing-extensions,0.080751,258,602,37.74,0,1703924604,7
+HITS Authority,2,pydantic,0.034217,90,128,8.03,2,1070556738,7
+HITS Authority,3,packaging,0.032839,111,232,14.55,0,1804970966,7
+HITS Authority,4,requests,0.029437,102,224,14.04,8,1442443869,7
+HITS Authority,5,pyyaml,0.022598,66,118,7.4,4,1150102481,7
+HITS Authority,6,opentelemetry-api,0.017735,67,152,9.53,2,649967006,7
+HITS Authority,7,protobuf,0.017669,80,128,8.03,5,726176210,7
+HITS Authority,8,click,0.01543,47,97,6.08,0,1027608772,7
+HITS Authority,9,jsonschema,0.014599,27,52,3.26,0,598539423,7
+HITS Authority,10,python-dateutil,0.014376,52,136,8.53,0,1126142541,7
+HITS Authority,11,jinja2,0.013147,35,70,4.39,10,676105807,7
+HITS Authority,12,numpy,0.012667,77,94,5.89,8,1025805630,7
+HITS Authority,13,httpx,0.012184,40,61,3.82,1,753211440,7
+HITS Authority,14,anyio,0.010932,29,125,7.84,3,963847386,7
+HITS Authority,15,rich,0.01057,30,55,3.45,0,546356936,7
+HITS Hub,1,apache-airflow-core,0.00909,2,8,0.5,5,2818699,7
+HITS Hub,2,prefect,0.008884,0,0,0.0,9,8494959,7
+HITS Hub,3,google-adk,0.007191,0,0,0.0,1,10245383,7
+HITS Hub,4,mlflow-skinny,0.006791,2,6,0.38,0,27454883,7
+HITS Hub,5,sagemaker-core,0.006635,4,4,0.25,0,3370340,7
+HITS Hub,6,dbt-core,0.006593,0,0,0.0,4,24236347,7
+HITS Hub,7,apache-airflow-task-sdk,0.006431,2,8,0.5,0,2486743,7
+HITS Hub,8,litellm,0.006075,1,1,0.06,45,100336915,7
+HITS Hub,9,acryl-datahub,0.005916,0,0,0.0,1,8650544,7
+HITS Hub,10,semgrep,0.005909,0,0,0.0,0,23163838,7
+HITS Hub,11,wandb,0.005737,0,0,0.0,0,18742688,7
+HITS Hub,12,great-expectations,0.005676,0,0,0.0,0,20058517,7
+HITS Hub,13,chromadb,0.005626,0,0,0.0,4,8502921,7
+HITS Hub,14,streamlit,0.005057,0,0,0.0,6,23872266,7
+HITS Hub,15,langsmith,0.00461,4,17,1.07,4,91561744,7
+Betweenness Direcionada,1,requests,0.000304,102,224,14.04,8,1442443869,7
+Betweenness Direcionada,2,apache-airflow,0.000275,6,8,0.5,158,6867893,4
+Betweenness Direcionada,3,apache-airflow-core,0.000269,2,8,0.5,5,2818699,7
+Betweenness Direcionada,4,pydantic,0.000147,90,128,8.03,2,1070556738,7
+Betweenness Direcionada,5,google-auth,0.000143,57,76,4.76,0,430311083,7
+Betweenness Direcionada,6,langchain-core,0.000142,15,16,1.0,9,159702109,7
+Betweenness Direcionada,7,google-api-core,0.000139,51,56,3.51,0,347302268,7
+Betweenness Direcionada,8,cryptography,0.000137,48,154,9.66,24,1317045984,7
+Betweenness Direcionada,9,aiohttp,0.00013,28,40,2.51,64,544736474,7
+Betweenness Direcionada,10,httpx2,0.000106,15,61,3.82,5,353848370,7
+Betweenness Direcionada,11,httpx,0.000103,40,61,3.82,1,753211440,7
+Betweenness Direcionada,12,jupyter-server,9.7e-05,5,6,0.38,17,37962530,6
+Betweenness Direcionada,13,sagemaker-train,8.3e-05,3,3,0.19,0,888882,7
+Betweenness Direcionada,14,langsmith,8.3e-05,4,17,1.07,4,91561744,7
+Betweenness Direcionada,15,apache-airflow-task-sdk,7.7e-05,2,8,0.5,0,2486743,7
+Índice de Risco Sistêmico,1,urllib3,0.6345,43,264,16.55,22,1563148806,7
+Índice de Risco Sistêmico,2,cryptography,0.629,48,154,9.66,24,1317045984,7
+Índice de Risco Sistêmico,3,pillow,0.6156,17,24,1.5,121,643243505,4
+Índice de Risco Sistêmico,4,aiohttp,0.6014,28,40,2.51,64,544736474,7
+Índice de Risco Sistêmico,5,django,0.5954,13,13,0.82,162,49451316,4
+Índice de Risco Sistêmico,6,pyjwt,0.5263,19,40,2.51,25,717632501,6
+Índice de Risco Sistêmico,7,jinja2,0.5245,35,70,4.39,10,676105807,7
+Índice de Risco Sistêmico,8,requests,0.5244,102,224,14.04,8,1442443869,7
+Índice de Risco Sistêmico,9,apache-airflow,0.5216,6,8,0.5,158,6867893,4
+Índice de Risco Sistêmico,10,pyasn1,0.5136,7,84,5.27,9,478530370,3
+Índice de Risco Sistêmico,11,numpy,0.4856,77,94,5.89,8,1025805630,7
+Índice de Risco Sistêmico,12,protobuf,0.4819,80,128,8.03,5,726176210,7
+Índice de Risco Sistêmico,13,pygments,0.4679,13,99,6.21,5,1127020755,5
+Índice de Risco Sistêmico,14,certifi,0.4561,36,269,16.87,4,1630254774,7
+Índice de Risco Sistêmico,15,tornado,0.4499,7,16,1.0,27,117669398,5

@@ -1,0 +1,8 @@
+recorte,n,mediana_dias,p25_dias,p75_dias,media_dias
+CVEs c/ introdução explícita (introduced != 0),563,491.0,166.5,1119.5,884.6
+Todas CVEs c/ data (inclui introduced == 0),2425,1974.0,1070.0,3808.0,2511.0
+Tempo Divulgação -> Patch (disclosure_to_fix),2436,-8.0,-34.0,-2.0,-70.2
+Severidade CRITICAL (introduced != 0),51,464.0,171.5,970.5,814.8
+Severidade HIGH (introduced != 0),250,639.5,178.5,1339.5,987.1
+Severidade MODERATE (introduced != 0),233,438.0,145.0,1050.0,799.1
+Severidade LOW (introduced != 0),28,350.0,221.2,1041.0,797.3

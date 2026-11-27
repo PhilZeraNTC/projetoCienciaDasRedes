@@ -1,0 +1,9 @@
+k_core,n_nos,pct_rede,media_in_degree,media_upstream,mediana_downloads_30d,pct_nos_com_cve,total_cves,exemplos_top
+0,188,11.78,0.0,0.0,14831796,11.17,62,"aiocache, aiolimiter, aniso8601, ansicolors, appdirs"
+1,400,25.06,0.66,3.28,17589802,9.25,302,"pycparser, annotated-types, lazy-importer, httpx2-jsfetch, mdurl"
+2,295,18.48,1.06,3.55,26138118,13.22,128,"rpds-py, markdown-it-py, propcache, frozenlist, aiosignal"
+3,221,13.85,1.54,5.43,28294390,18.55,211,"pyasn1, zipp, pyasn1-modules, httpcore2, jsonschema-specifications"
+4,166,10.4,2.25,8.39,27250682,18.67,627,"charset-normalizer, cffi, h11, truststore, httpcore"
+5,119,7.46,2.87,12.0,32105412,26.89,189,"idna, exceptiongroup, tzdata, pygments, markupsafe"
+6,114,7.14,4.77,13.84,35324334,28.07,677,"typing-inspection, pydantic-core, attrs, colorama, tomli"
+7,93,5.83,19.02,41.76,94484658,46.24,395,"typing-extensions, certifi, urllib3, packaging, requests"

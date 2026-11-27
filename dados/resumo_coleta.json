@@ -1,0 +1,48 @@
+{
+  "collected_at_utc": "2026-11-27T16:07:42.506503+00:00",
+  "elapsed_seconds": 43.68,
+  "seed_target": 1500,
+  "total_nodes": 1596,
+  "seed_nodes_valid": 1500,
+  "closure_nodes_added": 96,
+  "missing_404_ignored": 0,
+  "total_edges_full": 8877,
+  "mandatory_edges": 3945,
+  "extra_edges_internal": 4932,
+  "dropped_external_extra_edges": 5722,
+  "dropped_missing_mandatory_edges": 0,
+  "coupling_regimes": {
+    "extra": 4932,
+    "unpinned": 2497,
+    "capped": 1268,
+    "pinned": 180
+  },
+  "license_groups": {
+    "permissive": 1464,
+    "other_unknown": 59,
+    "copyleft": 73
+  },
+  "domains": {
+    "system_utils": 440,
+    "other_unknown": 330,
+    "web_http": 178,
+    "data_science_ai": 231,
+    "cloud_devops": 219,
+    "dev_testing": 198
+  },
+  "empirical_cadence_coverage_pct": 99.62,
+  "global_median_release_interval_days": 30.89,
+  "osv": {
+    "pkgs_with_vulns": 276,
+    "raw_advisories": 4848,
+    "deduplicated_vulns": 2591,
+    "vulns_with_valid_exposure_days": 2425,
+    "median_exposure_days": 1974.0
+  },
+  "verification": {
+    "nodes_ge_1500": true,
+    "pep503_zero_duplicates": true,
+    "zero_selfloops": true,
+    "all_regimes_valid": true
+  }
+}

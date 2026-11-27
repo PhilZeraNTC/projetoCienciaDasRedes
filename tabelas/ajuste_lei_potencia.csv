@@ -1,0 +1,3 @@
+distribuicao,n_positive,xmin,alpha,alpha_se,n_tail,frac_tail,ks_stat,exp_lambda,llr_vs_exp,p_vs_exp,llr_vs_lognorm,p_vs_lognorm,ln_mu,ln_sigma
+in_degree (G_mand),933,2,1.9799,0.0486,407,0.4362,0.0157,0.14517,171.812,1e-06,-1.548,0.206219,-5.7756,2.9066
+out_degree (G_mand),997,11,3.4273,0.3058,63,0.0632,0.039,0.14491,3.247,0.329287,-0.143,0.740248,-1.8249,1.4294

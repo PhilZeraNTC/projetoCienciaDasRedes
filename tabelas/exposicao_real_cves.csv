@@ -1,0 +1,5 @@
+escopo,nos_proprio_cve,pct_proprio_cve,nos_exp_direta_h1,pct_exp_direta_h1,nos_exp_transitiva_h2,pct_exp_transitiva_h2,nos_total_expostos,pct_total_expostos
+G_mand (Todas CVEs),276,17.29,491,30.76,60,3.76,827,51.82
+G_mand (High/Critical),223,13.97,459,28.76,71,4.45,753,47.18
+G_full (Todas CVEs),276,17.29,713,44.67,102,6.39,1091,68.36
+G_full (High/Critical),223,13.97,633,39.66,210,13.16,1066,66.79

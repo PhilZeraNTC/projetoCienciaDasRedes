@@ -1,0 +1,10 @@
+origem_dependente,destino_dependencia,n_arestas,pct_total_arestas,pct_dentro_origem
+permissive,permissive,3593,91.08,96.82
+permissive,copyleft,81,2.05,2.18
+permissive,other_unknown,37,0.94,1.0
+copyleft,permissive,130,3.3,86.67
+copyleft,copyleft,17,0.43,11.33
+copyleft,other_unknown,3,0.08,2.0
+other_unknown,permissive,60,1.52,71.43
+other_unknown,copyleft,4,0.1,4.76
+other_unknown,other_unknown,20,0.51,23.81

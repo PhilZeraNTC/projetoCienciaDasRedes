@@ -1,0 +1,7 @@
+domain,capped,pinned,unpinned,total,pct_unpinned,pct_capped,pct_pinned
+cloud_devops,420,104,410,934,43.9,44.97,11.13
+data_science_ai,294,18,615,927,66.34,31.72,1.94
+dev_testing,87,19,312,418,74.64,20.81,4.55
+other_unknown,186,19,479,684,70.03,27.19,2.78
+system_utils,223,11,409,643,63.61,34.68,1.71
+web_http,58,9,272,339,80.24,17.11,2.65

@@ -1,0 +1,35 @@
+{
+  "project_name": "Resiliencia, Vulnerabilidade e Dinamica Temporal de Queda no Ecossistema PyPI",
+  "planning_root": "projetoFinal/.planning",
+  "project_root": "projetoFinal",
+  "python_executable": ".venv/bin/python",
+  "language": "pt-BR",
+  "workflow": {
+    "mode": "phase-by-phase-with-user-validation",
+    "require_plan_before_exec": true,
+    "require_summary_and_verification": true,
+    "update_state_on_phase_close": true
+  },
+  "scope": {
+    "seed_count_target": 1500,
+    "transitive_closure": true,
+    "canonicalization": "PEP-503",
+    "edge_spec_parsing": "PEP-508",
+    "temporal_analysis_enabled": true
+  },
+  "deliverables": {
+    "slides_deadline": "2026-12-01",
+    "slides_format": "markdown-structure",
+    "slides_duration_max_minutes": 8,
+    "report_deadline": "2026-12-08",
+    "report_format": "latex-overleaf"
+  },
+  "directories": {
+    "data": "projetoFinal/dados",
+    "src": "projetoFinal/src",
+    "figures": "projetoFinal/figuras",
+    "tables": "projetoFinal/tabelas",
+    "presentation": "projetoFinal/apresentacao",
+    "report_latex": "projetoFinal/relatorio_latex"
+  }
+}

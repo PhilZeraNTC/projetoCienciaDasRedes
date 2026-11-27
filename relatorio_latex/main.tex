@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+
+% Codificação, idioma e tipografia (100% nativo no Overleaf / pdfLaTeX)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% Layout e margens limpas
+\usepackage[top=2.4cm,bottom=2.4cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{parskip}
+
+% Matemática, tabelas, figuras e cores
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+% Referências bibliográficas e hiperlinks
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=utfprNavy,citecolor=utfprBlue,urlcolor=utfprBlue]{hyperref}
+
+\definecolor{utfprNavy}{HTML}{1B365D}
+\definecolor{utfprBlue}{HTML}{2563EB}
+\definecolor{utfprSlate}{HTML}{475569}
+\definecolor{utfprBg}{HTML}{F8FAFC}
+
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+
+% Cabeçalho e rodapé
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{utfprSlate}{UTFPR --- Ciência das Redes (2026/2)}}
+\rhead{\small\textcolor{utfprSlate}{Resiliência e Dinâmica Temporal de Queda no PyPI}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Atalho para nomes de pacotes em monoespaçado limpo
+\newcommand{\pkg}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% TÍTULO E CABEÇALHO ACADÊMICO
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{0.8cm}
+{\large\scshape Universidade Tecnológica Federal do Paraná (UTFPR) --- Campus Curitiba\par}
+{\normalsize Disciplina: Ciência das Redes \quad|\quad Docente: Prof.\ Ricardo L{\"u}ders\par}
+\vspace{2.2cm}
+
+\rule{\textwidth}{1.2pt}\\[0.5cm]
+{\LARGE\bfseries\color{utfprNavy} Resiliência, Vulnerabilidade e Dinâmica Temporal de Queda no Ecossistema Open-Source do PyPI\par}
+\vspace{0.35cm}
+{\large\color{utfprSlate} Modelagem em Grafos Direcionados, Simulações de Cascata e Propagação Temporal de Falhas na Cadeia de Suprimentos de Software\par}
+\vspace{0.3cm}
+\rule{\textwidth}{1.2pt}
+
+\vspace{1.8cm}
+{\large\bfseries Autores\par}
+\vspace{0.25cm}
+{\large Bruno Correa Borges da Silva \qquad\&\qquad Pedro Henrique Vogt Verolla\par}
+
+\vspace{2.0cm}
+\begin{minipage}{0.92\textwidth}
+\small
+\textbf{Resumo.} A infraestrutura moderna de software apoia-se em grafos densamente acoplados de bibliotecas \emph{open-source}, expondo sistemas críticos a falhas em cascata e ataques à cadeia de suprimentos (\emph{supply chain}). Neste trabalho, construímos e enriquecemos a rede direcionada de dependências do núcleo produtivo do \emph{Python Package Index} (PyPI), composta por $1.596$ pacotes (os $1.500$ mais baixados no Google BigQuery acrescidos de $96$ dependências descobertas via fechamento transitivo obrigatório, com normalização canônica PEP~503), totalizando $3.945$ arestas obrigatórias ($G_{\mathrm{mand}}$) e $4.932$ arestas opcionais internas ($G_{\mathrm{full}}$). Enriquecemos os nós com cadência empírica de \emph{releases} ($99{,}6\%$ de cobertura; mediana $30{,}9$~dias), licenças (PEP~639), domínios temáticos e $2.591$ vulnerabilidades únicas deduplicadas da base OSV.dev, além de classificar cada aresta segundo seu regime de acoplamento temporal PEP~508 (\emph{unpinned}, \emph{capped}, \emph{pinned} e \emph{extra}). A análise topológica revela grau de entrada com cauda pesada ($\hat{\gamma}_{\mathrm{in}} = 1{,}98 \pm 0{,}05$, Gini~$0{,}8025$), clusterização $57\times$ superior ao modelo Erd\H{o}s--R{\'e}nyi ($z = +239{,}1$) e forte supressão arquitetural de ciclos ($0{,}81\%$ dos nós). No Eixo~1, evidenciamos o ``Efeito xkcd~2347'' --- como \pkg{pycparser}, que possui apenas $k_{\mathrm{in}} = 1$ mas sustenta $195$ pacotes ($12{,}2\%$ da rede) --- e uma escalada monotônica de $5\times$ na prevalência de CVEs da periferia ($9{,}3\%$ em $k=1$) ao núcleo ($46{,}2\%$ em $k_{\max}=7$). No Eixo~2, mostramos que a rede é $4{,}0\times$ mais frágil sob ataque por grau de entrada ($R = 0{,}086$) do que sob falhas aleatórias ($R = 0{,}349$), que apenas $1\%$ de nós comprometidos derruba $54{,}1\%$ do ecossistema e que $51{,}8\%$ dos pacotes estão expostos a CVEs reais. Na análise temporal de queda, demonstramos que $63{,}3\%$ das arestas obrigatórias são \emph{unpinned} (queda instantânea $T=0$), que quebras \emph{minor/patch} atingem $85\%$--$97\%$ dos dependentes na hora (com exceção de \pkg{pydantic-core}, $5{,}4\%$, isolado por \emph{exact pin}), enquanto em quebras \emph{major} tetos superiores em intermediários como \pkg{requests} protegem $92\%$--$98\%$ dos dependentes de \pkg{urllib3} e \pkg{charset-normalizer}, dilatando $T_{90}$ para $28$--$55$~dias e gerando amortecimento exponencial por saltos ($71\% \to 41\% \to 23\% \to 16\%$). Por fim, validamos o \textbf{Paradoxo do Pinning} no OSV.dev (exposição mediana real de $491$~dias; \pkg{pyasn1} retém $92{,}9\%$ em $t=0$ ao custo de $102{,}2$~dias de atraso na remediação) e identificamos $21$ comunidades Louvain ($Q = 0{,}574$, $z = +105{,}6$), com homofilia significativa de licenças ($r = +0{,}111$, $p = 0{,}005$) e dispersão não-homofílica de vulnerabilidades ($p = 0{,}164$).
+\end{minipage}
+
+\vfill
+{\normalsize Curitiba, PR --- Dezembro de 2026\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+% 1. INTRODUÇÃO
+% ---------------------------------------------------------------------------
+\section{Introdução}
+
+A engenharia de software contemporânea depende estruturalmente de repositórios públicos de pacotes \emph{open-source}, nos quais projetos modernos reutilizam dezenas ou centenas de bibliotecas transitivas~\citep{decan2019empirical}. No ecossistema Python, hospedado centralmente no \emph{Python Package Index} (PyPI), aplicações corporativas, servidores web e \emph{pipelines} de inteligência artificial compartilham silenciosamente uma infraestrutura de bibliotecas de baixo nível. Essa interdependência cria fragilidades sistêmicas conhecidas na literatura e na indústria como riscos de cadeia de suprimentos de software (\emph{software supply chain risks})~\citep{alfadel2023empirical}, ilustradas informalmente pelo chamado ``Efeito xkcd~2347'': pacotes utilitários mantidos por pequenas equipes tornam-se pontos únicos de falha (\emph{single points of failure}) para uma fração substancial da economia digital.
+
+Sob a ótica da Ciência das Redes~\citep{barabasi2016network,newman2018networks}, ecossistemas de pacotes constituem grafos direcionados de dependências com propriedades emergentes não-triviais: distribuições de grau de cauda pesada, forte modularidade funcional e uma assimetria clássica entre tolerância a falhas aleatórias e fragilidade extrema frente a ataques direcionados aos seus \emph{hubs}~\citep{albert2000error}. Contudo, análises estáticas tradicionais frequentemente assumem uma simplificação irrealista: a de que a falha de uma biblioteca $v$ compromete simultaneamente, em $t = 0$, todos os projetos que dela dependem. Na prática do PyPI, a velocidade com que uma falha se propaga depende do \textbf{regime de acoplamento de versão} declarado em cada aresta (PEP~508)~\citep{pep508} e da \textbf{cadência empírica de publicação de novas versões} de cada pacote mantenedor.
+
+Este trabalho tem como objetivo modelar, enriquecer e analisar quantitativamente a rede direcionada de dependências do núcleo produtivo do PyPI ao longo de quatro eixos integrados:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Caracterização topológica e validação estatística} frente a modelos nulos direcionados (Erd\H{o}s--R{\'e}nyi e \emph{Configuration Model});
+    \item \textbf{Gargalos estruturais e Efeito xkcd~2347}, identificando dependências ocultas de alta amplificação transitiva, estrutura núcleo--periferia ($k$-\emph{cores}) e pontos críticos de risco sistêmico;
+    \item \textbf{Resiliência sob ataques e dinâmica temporal de queda}, combinando percolação clássica, \emph{Cascade Blast Radius}, exposição real a CVEs e modelagem temporal determinística (Dijkstra em $G^T$) e estocástica (modelo SI heterogêneo) para diferenciar dependências afetadas \emph{na hora} ($T = 0$) daquelas protegidas temporariamente ($T > 0$), estimando o tempo de chegada em dias e validando o \emph{Paradoxo do Pinning} no OSV.dev;
+    \item \textbf{Organização modular e homofilia}, avaliando comunidades funcionais, papéis cartográficos inter-módulos e padrões de mistura de licenças e vulnerabilidades.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+% 2. DESCRIÇÃO DA REDE ESTUDADA E PROPRIEDADES ESTRUTURAIS
+% ---------------------------------------------------------------------------
+\section{Descrição da Rede Estudada e Propriedades Estruturais}
+
+\subsection{Coleta, Normalização Canônica e Enriquecimento Multidimensional}
+
+A rede foi modelada como um grafo direcionado e atribuído $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{X}_{\mathcal{V}}, \mathcal{W}_{\mathcal{E}})$, onde cada vértice $u \in \mathcal{V}$ representa um pacote Python publicado no PyPI e cada aresta direcionada $(u, v) \in \mathcal{E}$ indica que o pacote $u$ declara dependência explícita em relação ao pacote $v$ ($u \to v$). Consequentemente, no grafo transposto $G^T$ ($v \to u$), as arestas indicam a \textbf{direção do fluxo de impacto}: uma falha, remoção ou vulnerabilidade em $v$ propaga-se para $u$.
+
+Para garantir representatividade do núcleo produtivo sem truncar cadeias obrigatórias na fronteira amostral, implementamos um \emph{pipeline} assíncrono em Python integrando três fontes públicas abertas (coleta congelada em 27/11/2026):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Seleção base e adoção real (PyPI BigQuery):} selecionamos os $1.500$ pacotes mais baixados nos últimos 30~dias a partir do \emph{dump} público do BigQuery (\pkg{hugovk/top-pypi-packages}), preservando o mapa completo de $15.000$ pacotes para atribuir downloads mensais também aos nós descobertos posteriormente.
+    \item \textbf{Fechamento transitivo e metadados (API REST do PyPI):} executamos busca em largura (BFS) sobre as dependências obrigatórias em \pkg{requires\_dist}, convergindo em $5$~ondas ($+76$, $+12$, $+7$, $+1$, $+0$) para um total de \textbf{$1.596$ nós válidos} ($0$~erros~404 e $0$~arestas obrigatórias descartadas). Todos os identificadores foram submetidos à normalização canônica oficial \textbf{PEP~503}~\citep{pep503} (\texttt{[-.\_]+} $\mapsto$ \texttt{-} em minúsculas), eliminando duplicidades sintáticas como \pkg{typing\_extensions} vs.\ \pkg{typing-extensions} e removendo auto-laços.
+    \item \textbf{Enriquecimento temporal, legal, temático e de segurança:}
+    \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+        \item \emph{Regimes PEP~508 das arestas:} cada declaração em \pkg{requires\_dist} foi interpretada via \pkg{packaging.requirements} e classificada em quatro regimes: \textbf{\pkg{unpinned}} (sem limite superior de versão, $2.497$ arestas = $63{,}3\%$ das obrigatórias), \textbf{\pkg{capped}} (com teto superior como \texttt{<3} ou \texttt{\textasciitilde=1.2}, $1.268$ = $32{,}1\%$), \textbf{\pkg{pinned}} (versão exata \texttt{==} ou trava estrita de \emph{patch} \texttt{\textasciitilde=X.Y.Z}, $180$ = $4{,}6\%$) e \textbf{\pkg{extra}} (dependência opcional condicionada a \texttt{extra ==}, totalizando $4.932$ arestas internas entre nós de $\mathcal{V}$). Definimos $G_{\mathrm{mand}}$ como o subgrafo de arestas obrigatórias ($3.945$ arestas) e $G_{\mathrm{full}}$ como o grafo completo ($8.877$ arestas).
+        \item \emph{Cadência empírica de releases:} a partir do histórico de \emph{upload} de versões não revogadas (\emph{non-yanked}), calculamos a idade, o tempo desde a última versão e a mediana do intervalo entre \emph{releases} consecutivas ($\Delta t_{\mathrm{rel}}(u)$, na janela recente de 3~anos quando disponíveis $\geq 3$ versões), obtendo cobertura real de \textbf{$99{,}62\%$} ($1.590/1.596$ nós), com mediana global de \textbf{$30{,}9$~dias} (P10~$= 4{,}2$d; P25~$= 10{,}8$d; P75~$= 84{,}2$d; P90~$= 186{,}1$d).
+        \item \emph{Licenças e domínios:} combinando \pkg{license\_expression} (PEP~639), classificadores oficiais e \pkg{info.license}, atingimos $96{,}3\%$ de cobertura legal ($1.464$ permissivas [$91{,}7\%$], $73$ \emph{copyleft} [$4{,}6\%$] e $59$ outras/desconhecidas [$3{,}7\%$]). Os classificadores \pkg{Topic} + heurística textual mapearam $79{,}3\%$ dos nós em cinco domínios: \emph{Utilitários \& Sistema} ($440$), \emph{Ciência de Dados \& IA} ($231$), \emph{Cloud \& DevOps} ($219$), \emph{Dev \& Testes} ($198$) e \emph{Web \& HTTP} ($178$).
+        \item \emph{Vulnerabilidades reais (OSV.dev):} consultamos a base OSV.dev~\citep{osv2021} para todos os $1.596$ pacotes, identificando \textbf{$276$ pacotes ($17{,}3\%$)} com registros históricos. Uma etapa crítica de corretude foi a \textbf{deduplicação de \emph{aliases}} via \emph{Union-Find} (unindo registros espelhados \pkg{PYSEC-*} e \pkg{GHSA-*} do mesmo \pkg{CVE-*}), reduzindo $4.848$ alertas brutos para \textbf{$2.591$ vulnerabilidades únicas} ($244$ \emph{Critical}, $1.117$ \emph{High}, $1.023$ \emph{Moderate}, $176$ \emph{Low}), com $98{,}9\%$ de severidade rotulada e $2.425$ janelas de exposição datadas pelo cruzamento com o PyPI.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Propriedades Estruturais Globais, Cauda Pesada e Modelos Nulos}
+
+A Tabela~\ref{tab:topologia} sintetiza as métricas globais de $G_{\mathrm{mand}}$ e $G_{\mathrm{full}}$. Na rede obrigatória, $86{,}09\%$ dos pacotes ($1.374$ nós) integram o Maior Componente Fracamente Conexo (LWCC), conectado por caminhos curtos (comprimento médio não-direcionado de $3{,}85$ saltos e direcionado de $2{,}04$ saltos entre $11.841$ pares alcançáveis). Embora quase acíclica, $G_{\mathrm{mand}}$ não é estritamente um DAG: apresenta exatamente \textbf{3 componentes fortemente conexos não-triviais} ($13$ nós, $0{,}81\%$ da rede), correspondentes a ecossistemas multi-pacote acoplados (\pkg{apache-airflow*} com 8 pacotes, \pkg{pymupdf*} com 3 e \pkg{oletools}/\pkg{pcodedmp} com 2). Sobre o DAG condensado, a cadeia obrigatória mais longa possui \textbf{11~saltos} (12~pacotes): \pkg{jupyter} $\to$ \pkg{notebook} $\to$ \pkg{jupyterlab} $\to$ \pkg{jupyter-lsp} $\to$ \pkg{jupyter-server} $\to$ \pkg{nbconvert} $\to$ \pkg{nbclient} $\to$ \pkg{nbformat} $\to$ \pkg{jsonschema} $\to$ \pkg{jsonschema-specifications} $\to$ \pkg{referencing} $\to$ \pkg{attrs}. Notavelmente, a inclusão das arestas \pkg{extra} em $G_{\mathrm{full}}$ eleva os nós em ciclos de $0{,}81\%$ para \textbf{$26{,}0\%$ ($415$ nós)}, evidenciando que dependências opcionais de teste/desenvolvimento rompem a estratificação em camadas.
+
+\begin{table}[H]
+\centering
+\caption{Propriedades topológicas globais da rede obrigatória ($G_{\mathrm{mand}}$) e completa com extras ($G_{\mathrm{full}}$).}
+\label{tab:topologia}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Propriedade Estrutural} & \textbf{$G_{\mathrm{mand}}$ (Obrigatórias)} & \textbf{$G_{\mathrm{full}}$ (Obrig. + Extras)} \\
+\midrule
+Nós ($|\mathcal{V}|$) / Arestas ($|\mathcal{E}|$) & $1.596$ / $3.945$ & $1.596$ / $8.877$ \\
+Densidade / Grau médio direcionado $\langle k \rangle$ & $0{,}00155$ / $2{,}47$ & $0{,}00349$ / $5{,}56$ \\
+$k_{\mathrm{in}}$: Mediana / P90 / Máximo / Gini & $1$ / $4$ / $258$ / $0{,}8025$ & $1$ / $10$ / $330$ / $0{,}7554$ \\
+$k_{\mathrm{out}}$: Mediana / P90 / Máximo / Gini & $1$ / $6$ / $65$ / $0{,}6798$ & $2$ / $14$ / $155$ / $0{,}6705$ \\
+Nós base ($k_{\mathrm{out}}=0$) / Nós topo ($k_{\mathrm{in}}=0$) & $599$ ($37{,}5\%$) / $663$ ($41{,}5\%$) & $405$ ($25{,}4\%$) / $281$ ($17{,}6\%$) \\
+Maior Componente Fracamente Conexo (LWCC) & $1.374$ ($86{,}09\%$) & $1.539$ ($96{,}43\%$) \\
+Ciclos (SCCs $>1$) / Nós em ciclos & $3$ / $13$ ($0{,}81\%$) & $9$ / $415$ ($26{,}00\%$) \\
+Profundidade máxima (DAG condensado) & $11$ saltos & $15$ saltos \\
+Clusterização média / Transitividade & $0{,}1673$ / $0{,}0473$ & $0{,}2333$ / $0{,}0736$ \\
+Caminho médio / Diâmetro (LWCC não-dir.) & $3{,}85$ / $12$ & $3{,}19$ / $8$ \\
+Assortatividade de grau (não-dir. / \texttt{out-in}) & $-0{,}1366$ / $-0{,}1161$ & $-0{,}1639$ / $-0{,}1532$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Conforme ilustrado na Figura~\ref{fig:ccdf}, o ajuste por Máxima Verossimilhança Discreta de Clauset--Shalizi--Newman~\citep{clauset2009power} confirma cauda ultrapesada no grau de entrada ($\hat{\gamma}_{\mathrm{in}} = 1{,}98 \pm 0{,}05$, $x_{\min}=2$, $KS = 0{,}0157$), rejeitando categoricamente o decaimento exponencial pelo teste de razão de verossimilhança de Vuong ($\mathrm{LLR} = +171{,}8$, $p = 10^{-6}$) e mostrando-se estatisticamente indistinguível de uma distribuição log-normal ($p = 0{,}206$). O grau de saída decai de forma muito mais íngreme ($\hat{\gamma}_{\mathrm{out}} = 3{,}43 \pm 0{,}31$, $x_{\min}=11$), refletindo o custo cognitivo e de engenharia de manter dezenas de dependências diretas em um único projeto.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig01_distribuicao_graus_ccdf.pdf}
+    \caption{Funções de distribuição acumulada complementar (CCDF) em escala log--log para $k_{\mathrm{in}}$ e $k_{\mathrm{out}}$ em $G_{\mathrm{mand}}$, com ajuste MLE discreto (Clauset--Shalizi--Newman) e curva exponencial de referência.}
+    \label{fig:ccdf}
+\end{figure}
+
+Para distinguir características arquiteturais genuínas de artefatos estatísticos da densidade ou da sequência de graus, comparamos $G_{\mathrm{mand}}$ contra $20$ realizações de grafos aleatórios de Erd\H{o}s--R{\'e}nyi direcionados $G(n, m)$ e $20$ realizações do \emph{Directed Configuration Model} gerado por trocas aleatórias de arestas direcionadas de Maslov--Sneppen~\citep{maslov2002specificity} (preservando exatamente $(k_{\mathrm{in}}, k_{\mathrm{out}})$ de cada nó sem multiarestas). Os resultados da Tabela~\ref{tab:nulos} evidenciam três assinaturas estruturais claras:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+    \item \textbf{Fechamento triádico maciço:} a clusterização empírica ($0{,}1673$) é $57\times$ maior que Erd\H{o}s--R{\'e}nyi ($z = +239{,}1$) e $5{,}3\times$ maior que o \emph{Configuration Model} ($z = +51{,}6$), refletindo co-declaração de dependências transitivas e forte modularidade;
+    \item \textbf{Supressão de ciclos:} em grafos aleatórios de mesma densidade, $78{,}9\%$ dos nós formam ciclos ($z = -68{,}9$), contra apenas $0{,}81\%$ no PyPI;
+    \item \textbf{Disassortatividade estrutural:} a disassortatividade não-direcionada ($r = -0{,}1366$) é reproduzida exatamente pelo \emph{Configuration Model} ($-0{,}1367$, $z = +0{,}02$), demonstrando tratar-se de um efeito de corte estrutural (\emph{structural cutoff}) imposto pela cauda pesada $\gamma \approx 2$, enquanto a correlação direcionada \texttt{out-in} ($z = -2{,}07$) indica leve tendência arquitetural adicional de \emph{frameworks} grandes consumirem bibliotecas-base.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Comparação de $G_{\mathrm{mand}}$ com modelos nulos direcionados ($20$ realizações cada).}
+\label{tab:nulos}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Métrica} & \textbf{Empírico} & \textbf{Erd\H{o}s--R{\'e}nyi ($\mu \pm \sigma$)} & \textbf{$z_{\mathrm{ER}}$} & \textbf{Config. Model ($\mu \pm \sigma$)} & \textbf{$z_{\mathrm{CM}}$} \\
+\midrule
+Clusterização média & $0{,}1673$ & $0{,}0029 \pm 0{,}0007$ & $+239{,}1$ & $0{,}0317 \pm 0{,}0026$ & $+51{,}6$ \\
+Transitividade & $0{,}0473$ & $0{,}0030 \pm 0{,}0006$ & $+74{,}5$ & $0{,}0156 \pm 0{,}0013$ & $+23{,}7$ \\
+Caminho médio LWCC & $3{,}8545$ & $4{,}7879 \pm 0{,}0116$ & $-80{,}5$ & $3{,}6186 \pm 0{,}0157$ & $+15{,}0$ \\
+LWCC (\%) & $86{,}09\%$ & $99{,}35 \pm 0{,}22\%$ & $-61{,}2$ & $87{,}23 \pm 0{,}30\%$ & $-3{,}8$ \\
+Assortatividade (não-dir.) & $-0{,}1366$ & $-0{,}0001 \pm 0{,}0139$ & $-9{,}8$ & $-0{,}1367 \pm 0{,}0037$ & $+0{,}02$ \\
+Assortatividade (\texttt{out-in}) & $-0{,}1161$ & $+0{,}0025 \pm 0{,}0199$ & $-6{,}0$ & $-0{,}1005 \pm 0{,}0076$ & $-2{,}07$ \\
+Nós em ciclos (\%) & $0{,}81\%$ & $78{,}85 \pm 1{,}13\%$ & $-68{,}9$ & $3{,}66 \pm 1{,}51\%$ & $-1{,}89$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------
+% 3. METODOLOGIA E TÉCNICAS UTILIZADAS
+% ---------------------------------------------------------------------------
+\section{Metodologia e Técnicas Utilizadas}
+
+\subsection{Centralidades Direcionadas, $k$-Cores e Índice de Risco Sistêmico}
+
+Sobre $G_{\mathrm{mand}}$ ($u \to v$), avaliamos cinco medidas complementares de importância: grau de entrada ($k_{\mathrm{in}}$), \textbf{alcance transitivo} ($U_v = |\mathrm{ancestors}_{G_{\mathrm{mand}}}(v)|$, fração total de pacotes dependentes direta ou indiretamente), \emph{PageRank} direcionado ($\alpha = 0{,}85$, no qual o fluxo de importância converge naturalmente para as bibliotecas mais dependidas), HITS (\emph{Authorities} = infraestrutura de base vs.\ \emph{Hubs} = integradores/\emph{frameworks}) e \emph{Betweenness Centrality} direcionada (bibliotecas-ponte). Para capturar a estrutura núcleo--periferia, aplicamos decomposição em $k$-\emph{cores} sobre a projeção não-direcionada simples.
+
+Para quantificar objetivamente gargalos frágeis (``Efeito xkcd~2347''), definimos o \textbf{Índice de Risco Sistêmico Composto} como a média geométrica entre um escore de impacto estrutural $I_v$ e um escore de exposição/fragilidade $F_v$, normalizados via $\tilde{x}_v = \ln(1 + x_v) / \max_w \ln(1 + x_w)$:
+\begin{equation}
+    I_v = 0{,}60\,\tilde{U}_v + 0{,}40\,\widetilde{\mathrm{PR}}_v, \qquad
+    F_v = 0{,}50\,\tilde{C}_v + 0{,}30\,\tilde{C}^{\mathrm{HC}}_v + 0{,}20\,\tilde{M}_v, \qquad
+    R^{\mathrm{sys}}_v = \sqrt{I_v \cdot F_v},
+\end{equation}
+onde $C_v$ é a contagem de CVEs deduplicadas, $C^{\mathrm{HC}}_v$ a contagem de vulnerabilidades \emph{High/Critical} e $M_v$ os dias decorridos desde a última \emph{release}. A média geométrica assegura que apenas nós simultaneamente centrais e vulneráveis/estagnados alcancem o topo do ranking. Complementarmente, medimos o \textbf{fator de amplificação transitiva} $U_v / k_{\mathrm{in}}(v)$ para revelar dependências ocultas de $2^\circ$ e $3^\circ$ níveis.
+
+\subsection{Percolação Clássica, \emph{Blast Radius} e Exposição Real}
+
+A robustez topológica sob remoção sequencial de nós foi computada exatamente em $O((|\mathcal{V}| + |\mathcal{E}|)\alpha(|\mathcal{V}|))$ via \emph{Union-Find} reverso, comparando cinco estratégias: falhas aleatórias (média e IC~95\% sobre $30$ execuções Monte Carlo), ataque por $k_{\mathrm{in}}$, por \emph{PageRank}, por \emph{Betweenness} e por contagem de CVEs no OSV.dev. Sintetizamos cada curva pelo \textbf{Índice de Robustez de Schneider}~\citep{schneider2011mitigation}:
+\begin{equation}
+    R = \frac{1}{N} \sum_{q=1}^{N} S(q/N),
+\end{equation}
+onde $S(q/N)$ é o tamanho relativo do LWCC após remover $q$ nós. Para modelar o efeito dominó real de software, simulamos a \textbf{cascata transitiva} em $G_{\mathrm{mand}}^T$, na qual o comprometimento de um conjunto $S$ derruba todos os vértices em $\bigcup_{v \in S} (\{v\} \cup \mathrm{descendants}_{G^T}(v))$, incluindo um atacante adversarial guloso (\emph{Greedy Max-Cover}) que a cada passo seleciona o pacote que maximiza o número de nós ainda intactos atingidos. Por fim, executamos BFS multifonte a partir dos nós com CVEs no OSV.dev para separar pacotes diretamente vulneráveis ($h=0$), expostos por dependência direta ($h=1$) e expostos transitivamente ($h \geq 2$).
+
+\subsection{Modelagem da Dinâmica Temporal de Queda}
+
+Para responder rigorosamente \emph{quais dependências caem na hora, quais resistem inicialmente e quanto tempo demora para a falha se propagar}, atribuímos a cada aresta $(v \to u)$ no grafo reverso de impacto $G_{\mathrm{mand}}^T$ uma latência de propagação $\tau_{vu}$ (em dias) determinada pelo regime PEP~508 da aresta e pela cadência empírica de \emph{releases} $\Delta t_{\mathrm{rel}}(u)$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Cenário \emph{Minor/Patch}} (regressão ou comprometimento \emph{supply-chain} numa nova versão \texttt{x.y.(z+1)}): arestas \pkg{unpinned} e \pkg{capped} propagam em $\tau_{vu} = 0$~dias (queda instantânea); apenas arestas \pkg{pinned} atuam como barreira temporal ($\tau_{vu} > 0$).
+    \item \textbf{Cenário \emph{Major}} (quebra de API \texttt{X+1.0.0}): somente arestas \pkg{unpinned} propagam em $\tau_{vu} = 0$~dias; arestas \pkg{capped} e \pkg{pinned} retêm a propagação até a próxima atualização do dependente $u$.
+    \item \textbf{Camada condicional (\pkg{extra}):} tratada separadamente em $G_{\mathrm{full}}$ para quantificar dependentes isolados no uso padrão.
+\end{itemize}
+
+A partir dessa parametrização, aplicamos dois modelos complementares:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Dijkstra Temporal Determinístico em $G_{\mathrm{mand}}^T$:} assumindo que a falha ocorre em instante aleatório dentro do ciclo de \emph{release} de $u$, adotamos o tempo médio esperado de espera $\tau_{vu} = \frac{1}{2}\Delta t_{\mathrm{rel}}(u)$ nas arestas com barreira (com análise de sensibilidade para ciclo completo $1{,}0\,\Delta t_{\mathrm{rel}}(u)$). O tempo mínimo de chegada até um dependente $u$ após a queda de um pacote-chave $v_0$ em $t=0$ é:
+    \begin{equation}
+        T(u \mid v_0) = \min_{P:\, v_0 \leadsto u} \sum_{(x, y) \in P} \tau_{xy}.
+    \end{equation}
+    O subconjunto $\{u : T(u \mid v_0) = 0\}$ define exatamente o \textbf{subgrafo de queda instantânea}.
+    \item \textbf{Simulação Estocástica de Difusão Contínua (Modelo SI Heterogêneo):} para incorporar a variabilidade real dos ciclos de manutenção, realizamos $100$ simulações Monte Carlo por \emph{hub}, modelando cada aresta com barreira como um processo de renovação exponencial $\tau_{vu} \sim \mathrm{Exp}(\lambda_u)$ com taxa empírica $\lambda_u = 1/\Delta t_{\mathrm{rel}}(u)$ e obtendo a fração acumulada $F(t)$ com banda de confiança de $90\%$ (percentis 5\%--95\%) e marcos $T_{50}$ e $T_{90}$.
+\end{enumerate}
+
+\subsection{Detecção de Comunidades, Cartografia e Homofilia}
+
+Sobre o LWCC não-direcionado de $G_{\mathrm{mand}}$ ($1.374$ nós), aplicamos o método de \textbf{Louvain}~\citep{blondel2008fast} (testando resoluções $0{,}8$, $1{,}0$ e $1{,}2$), \emph{Greedy Modularity} e \emph{Label Propagation}, validando a Modularidade $Q$ contra $10$ realizações do \emph{Configuration Model} e medindo o alinhamento com domínios oficiais do PyPI via \emph{Normalized Mutual Information} (NMI) e \emph{Adjusted Rand Index} (ARI) sob $200$ permutações. Para distinguir pontes globais de \emph{hubs} locais, calculamos a \textbf{Cartografia de Guimer{\`a}--Amaral}~\citep{guimera2005functional} (grau intra-módulo padronizado $z_i$ e coeficiente de participação $P_i = 1 - \sum_s (k_{is}/k_i)^2$). A significância da homofilia de domínio, licença e CVEs foi avaliada por testes empíricos de $200$ permutações de rótulos, e o núcleo da rede ($k$-core $\geq 4$, $492$ nós) foi projetado com o algoritmo \textbf{ForceAtlas2}~\citep{jacomy2014forceatlas2}.
+
+% ---------------------------------------------------------------------------
+% 4. RESULTADOS E DISCUSSÃO
+% ---------------------------------------------------------------------------
+\section{Resultados e Discussão}
+
+\subsection{Eixo 1: Gargalos Estruturais, $k$-Cores e Efeito xkcd~2347}
+
+A Figura~\ref{fig:centralidades} apresenta o painel comparativo das métricas de centralidade e da decomposição núcleo--periferia. No topo do ecossistema, \pkg{typing-extensions} destaca-se de forma ímpar, sustentando \textbf{$602$ pacotes ($37{,}74\%$ de toda a rede)} --- $258$ diretos e $344$ indiretos --- e liderando simultaneamente $k_{\mathrm{in}}$, \emph{PageRank} ($0{,}0629$) e \emph{HITS Authority} ($0{,}0808$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig02_top_centralidades.pdf}
+    \caption{Eixo~1: (a) Top~12 alcance transitivo decomposto em dependentes diretos vs.\ ocultos; (b) Top~12 \emph{PageRank} direcionado; (c) Top~12 bibliotecas-ponte (\emph{Betweenness}); (d) distribuição de nós e prevalência de CVEs por casca $k$-core.}
+    \label{fig:centralidades}
+\end{figure}
+
+O contraste entre dependência direta e alcance transitivo revela empiricamente o \textbf{Efeito xkcd~2347}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \pkg{pycparser} possui apenas \textbf{$k_{\mathrm{in}} = 1$} (importado diretamente apenas por \pkg{cffi}) e localiza-se na casca periférica $k=1$, mas sustenta \textbf{$195$ pacotes ($12{,}23\%$ da rede --- amplificação de $195\times$)} e figura no Top~10 de \emph{PageRank} ($0{,}0071$);
+    \item \pkg{idna} ($k_{\mathrm{in}}=11 \to 310$ dependentes, $19{,}44\%$, amplificação $28{,}2\times$) e \pkg{charset-normalizer} ($k_{\mathrm{in}}=6 \to 230$, $14{,}42\%$, amplificação $38{,}3\times$) são propagados silenciosamente pelo ecossistema HTTP via \pkg{requests};
+    \item \pkg{annotated-types} ($k_{\mathrm{in}}=1 \to 129$, $129\times$) e \pkg{mdurl} ($k_{\mathrm{in}}=1 \to 58$, há \textbf{$1.566$~dias} --- mais de 4~anos --- sem nova versão) ilustram bibliotecas quase invisíveis com grande impacto latente.
+\end{itemize}
+
+Na decomposição em $k$-\emph{cores} (Figura~\ref{fig:centralidades}d), observa-se uma \textbf{escalada monotônica de quase $5\times$ na incidência de vulnerabilidades da periferia ao núcleo}: apenas $9{,}25\%$ dos $400$ pacotes na casca $k=1$ possuem CVEs, proporção que cresce continuamente até alcançar \textbf{$46{,}24\%$ no núcleo máximo $k_{\max}=7$} ($93$ nós, apenas $5{,}83\%$ da rede, mas concentrando downloads medianos de $94{,}5$~milhões/mês e alcance médio de $41{,}8$ pacotes). A correlação de Spearman confirma a estratificação arquitetural: \pkg{upstream\_dependents} correlaciona-se positivamente com downloads ($\rho = +0{,}539$, $p < 10^{-120}$) e negativamente com o número de dependências próprias ($\rho = -0{,}239$, $p = 4{,}1 \times 10^{-22}$), pois bibliotecas de infraestrutura buscam minimizar sua própria árvore de dependências.
+
+O mapa de risco sistêmico (Figura~\ref{fig:risco}) separa pacotes de alta contagem absoluta de CVEs mas baixo impacto transitivo (\pkg{django}: $162$ CVEs, $13$ dependentes; \pkg{pillow}: $121$ CVEs, $24$ dependentes) dos verdadeiros gargalos críticos do ecossistema, liderados por \textbf{\pkg{urllib3}} ($R^{\mathrm{sys}}=0{,}6345$, $264$ dependentes [$16{,}6\%$], $22$ CVEs, $11$ \emph{High/Critical}) e \textbf{\pkg{cryptography}} ($R^{\mathrm{sys}}=0{,}6290$, $154$ dependentes [$9{,}7\%$], $24$ CVEs, $14$ \emph{High/Critical}), além de casos de alerta de manutenção como \pkg{jinja2} ($70$ dependentes, $10$ CVEs e $632$~dias sem \emph{release}) e \pkg{pyasn1} ($84$ dependentes, $9/9$ CVEs \emph{High/Critical}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figuras/fig03_mapa_risco_xkcd2347.pdf}
+    \caption{Mapa de risco sistêmico (Efeito xkcd~2347): downloads mensais (BigQuery) versus alcance transitivo em $G_{\mathrm{mand}}$, com cor proporcional às CVEs únicas (OSV.dev) e tamanho proporcional ao \emph{PageRank}.}
+    \label{fig:risco}
+\end{figure}
+
+\subsection{Eixo 2A: Percolação, \emph{Cascade Blast Radius} e Exposição Real a CVEs}
+
+A Figura~\ref{fig:percolacao} demonstra o paradoxo clássico de redes com expoente $\gamma \approx 2$~\citep{albert2000error}: o PyPI exibe elevada robustez a falhas aleatórias ($R = 0{,}3488 \pm 0{,}0081$, exigindo a remoção de $74{,}8\%$ da rede para reduzir o LWCC abaixo de $10\%$), mas colapsa abruptamente sob ataques direcionados. O ataque por grau de entrada reduz o índice de robustez de Schneider para \textbf{$R = 0{,}0864$ ($4{,}0\times$ mais frágil)}, fragmentando o ecossistema com apenas \textbf{$16{,}0\%$} dos nós removidos. Crucialmente, mesmo um ataque guiado apenas pela contagem histórica de CVEs ($R = 0{,}1536$, $f_{10} = 28{,}5\%$) é \textbf{$2{,}3\times$ mais destrutivo} que falhas aleatórias, consequência direta da concentração de vulnerabilidades no $k$-core máximo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig04_percolacao_ataques.pdf}
+    \caption{Percolação exata em $G_{\mathrm{mand}}$: (a) degradação do LWCC sob falhas aleatórias (30 Monte Carlo, IC~95\%) e quatro estratégias de ataque; (b) comparação do índice de robustez $R$ de Schneider e limiar de colapso $f_{10}$.}
+    \label{fig:percolacao}
+\end{figure}
+
+Quando modelamos a quebra funcional em efeito dominó no grafo reverso $G_{\mathrm{mand}}^T$ (Figura~\ref{fig:cascata}a), a vulnerabilidade mostra-se ainda mais severa: a queda de \textbf{1 único pacote} (\pkg{typing-extensions}, $0{,}06\%$ da rede) derruba \textbf{$37{,}8\%$} do ecossistema; \textbf{$10$ pacotes ($0{,}63\%$)} no ataque \emph{Greedy Max-Cover} (\pkg{typing-extensions}, \pkg{tzdata}, \pkg{numpy}, \pkg{packaging}, \pkg{certifi}, \pkg{pycparser}, \pkg{click}, \pkg{six}, \pkg{protobuf}, \pkg{pyyaml}) atingem \textbf{$51{,}4\%$} (mais da metade do PyPI, $10{,}9\times$ o dano de falhas aleatórias); e comprometer \textbf{$1\%$ da rede ($16$ nós)} quebra \textbf{$54{,}1\%$} de todos os pacotes.
+
+O painel~(b) da Figura~\ref{fig:cascata} quantifica a \textbf{exposição real a vulnerabilidades já registradas no OSV.dev}: embora apenas $17{,}29\%$ ($276$ pacotes) apresentem CVEs próprias ($h=0$), a rede obrigatória $G_{\mathrm{mand}}$ amplia esse alcance para \textbf{$51{,}82\%$ ($827$ pacotes)} --- sendo $30{,}76\%$ por dependência direta ($h=1$) e $3{,}76\%$ por exposição transitiva oculta ($h \geq 2$) --- e \textbf{$47{,}18\%$ ($753$ pacotes)} especificamente para severidades \emph{High/Critical}. Ao incluir dependências opcionais ($G_{\mathrm{full}}$), a exposição total atinge \textbf{$68{,}36\%$ ($1.091$ pacotes)}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig05_cascata_blast_radius.pdf}
+    \caption{Efeito dominó e segurança real: (a) cascata transitiva acumulada em $G_{\mathrm{mand}}^T$ até $10\%$ de nós comprometidos; (b) fração do ecossistema direta ou transitivamente exposta a CVEs existentes no OSV.dev.}
+    \label{fig:cascata}
+\end{figure}
+
+\subsection{Eixo 2B: Dinâmica Temporal de Queda e Paradoxo do \emph{Pinning}}
+
+A decomposição temporal das arestas PEP~508 (Figura~\ref{fig:instantaneo}) responde diretamente a \emph{quais dependências derrubam outras instantaneamente e quais oferecem proteção inicial}. No plano setorial (painel~a), emerge uma nítida divergência cultural de engenharia: o domínio \emph{Web \& HTTP} mantém \textbf{$80{,}2\%$ de arestas \pkg{unpinned}} (exposição imediata quase total), enquanto \emph{Cloud \& DevOps} adota postura defensiva, com apenas \textbf{$43{,}9\%$ \pkg{unpinned}}, $45{,}0\%$ \pkg{capped} e $11{,}1\%$ \pkg{pinned} (mais que o dobro da média global de $4{,}6\%$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig06_instantaneo_vs_retardado.pdf}
+    \caption{Anatomia temporal da queda: (a) proporção dos regimes PEP~508 por domínio do pacote dependente; (b) decomposição do \emph{Blast Radius} dos Top~12 \emph{hubs} entre queda instantânea ($T=0$ mesmo em \emph{major}), retenção por \pkg{capped}, retenção por \pkg{pinned} e camada condicional \pkg{extra}.}
+    \label{fig:instantaneo}
+\end{figure}
+
+A Tabela~\ref{tab:temporal} e a Figura~\ref{fig:instantaneo}b sintetizam o comportamento contrastante dos principais \emph{hubs} sob os dois tipos de falha:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Quebras \emph{Minor/Patch}:} entre \textbf{$84{,}9\%$ e $96{,}8\%$} dos dependentes dos grandes \emph{hubs} caem \textbf{instantaneamente ($T = 0$)}. Uma exceção notável é \textbf{\pkg{pydantic-core}} ($129$ dependentes), no qual apenas \textbf{$5{,}43\%$} caem na hora em \emph{minor/patch} (e $3{,}10\%$ em \emph{major}), pois \pkg{pydantic} fixa sua versão exata (\texttt{==}), operando como um \textbf{fusível temporal} que isola toda a subárvore de $128$ dependentes.
+    \item \textbf{Quebras \emph{Major}:} \emph{hubs} sem teto frequente como \pkg{numpy} ($83{,}0\%$ em $T=0$), \pkg{packaging} ($68{,}5\%$) e \pkg{typing-extensions} ($67{,}1\%$) provocam colapso imediato ($T_{50} = 0$~dias). Em contraste extremo, \textbf{\pkg{urllib3}} ($264$ dependentes) e \textbf{\pkg{charset-normalizer}} ($230$ dependentes) registram apenas \textbf{$7{,}95\%$} e \textbf{$2{,}17\%$} de queda em $T = 0$: o teto superior declarado em um único pacote intermediário (\pkg{requests}: \texttt{urllib3<3}, \texttt{charset\_normalizer<4}) blinda $92\%$--$98\%$ da cadeia contra quebras \emph{major} imediatas!
+    \item \textbf{Camada condicional (\pkg{extra}):} cada \emph{hub} central acumula ainda de $+422$ a $+830$ dependentes adicionais alcançáveis exclusivamente via extras opcionais, que permanecem imunes em instalações padrão.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Decomposição temporal e tempo de chegada da falha (Dijkstra com $\tau = \frac{1}{2}\Delta t_{\mathrm{rel}}$) para \emph{hubs} representativos.}
+\label{tab:temporal}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Pacote-Chave} & \textbf{Dep. $G_{\mathrm{mand}}$} & \textbf{$T=0$ Minor} & \textbf{$T=0$ Major} & \textbf{$F_{\mathrm{maj}}(7\text{d})$} & \textbf{$F_{\mathrm{maj}}(30\text{d})$} & \textbf{$T_{50}$ Maj.} & \textbf{$T_{90}$ Maj.} \\
+\midrule
+\pkg{typing-extensions} & $602$ & $96{,}8\%$ & $67{,}1\%$ & $79{,}4\%$ & $96{,}7\%$ & $0{,}0$d & $12{,}2$d \\
+\pkg{idna} & $310$ & $96{,}1\%$ & $21{,}3\%$ & $68{,}4\%$ & $93{,}2\%$ & $3{,}9$d & $25{,}4$d \\
+\pkg{urllib3} & $264$ & $94{,}7\%$ & $\mathbf{8{,}0\%}$ & $56{,}4\%$ & $90{,}9\%$ & $4{,}1$d & $\mathbf{29{,}1\text{d}}$ \\
+\pkg{packaging} & $232$ & $84{,}9\%$ & $68{,}5\%$ & $83{,}6\%$ & $97{,}8\%$ & $0{,}0$d & $12{,}2$d \\
+\pkg{charset-normalizer} & $230$ & $95{,}7\%$ & $\mathbf{2{,}2\%}$ & $53{,}5\%$ & $91{,}3\%$ & $6{,}1$d & $\mathbf{28{,}5\text{d}}$ \\
+\pkg{requests} & $224$ & $96{,}0\%$ & $43{,}3\%$ & $67{,}0\%$ & $92{,}4\%$ & $2{,}4$d & $24{,}4$d \\
+\pkg{cryptography} & $154$ & $92{,}9\%$ & $39{,}6\%$ & $58{,}4\%$ & $93{,}5\%$ & $3{,}5$d & $25{,}9$d \\
+\pkg{opentelemetry-api} & $152$ & $89{,}5\%$ & $15{,}1\%$ & $38{,}8\%$ & $94{,}1\%$ & $\mathbf{12{,}0\text{d}}$ & $23{,}7$d \\
+\pkg{pydantic-core} & $129$ & $\mathbf{5{,}4\%}$ & $\mathbf{3{,}1\%}$ & $77{,}5\%$ & $97{,}7\%$ & $4{,}1$d & $10{,}6$d \\
+\pkg{protobuf} & $128$ & $88{,}3\%$ & $12{,}5\%$ & $39{,}1\%$ & $93{,}0\%$ & $10{,}7$d & $28{,}1$d \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na simulação estocástica SI heterogênea (Figura~\ref{fig:temporal}a), a variabilidade das cadências de \emph{release} amplia o horizonte de propagação: enquanto \pkg{numpy} e \pkg{typing-extensions} ultrapassam $90\%$ em menos de $15$~dias, \pkg{urllib3} leva cerca de \textbf{$55$~dias} na média estocástica (com cauda superior acima de $80$~dias) para alcançar $90\%$ de seus dependentes. Além disso, o painel~(b) revela um \textbf{efeito de filtro passa-baixa por profundidade topológica}: a probabilidade de queda instantânea em quebra \emph{major} decai de \textbf{$71{,}1\%$ ($h=1$)} para \textbf{$41{,}4\%$ ($h=2$)}, \textbf{$23{,}1\%$ ($h=3$)} e \textbf{$16{,}1\%$ ($h=4$)} --- acompanhando de perto a lei geométrica teórica $p_{\mathrm{unp}}^h \approx 0{,}633^h$ ($63\% \to 40\% \to 25\% \to 16\%$) --- enquanto o percentil~90 do tempo de chegada cresce de $10{,}8$d para $17{,}6$d ($h=2$) e $28{,}3$d ($h=3$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig07_curvas_temporais_queda.pdf}
+    \caption{Quanto tempo demora a queda? (a) Curvas temporais $F(t)$ do modelo SI estocástico (100 Monte Carlo, IC~90\%) sob quebra \emph{major} para seis \emph{hubs}; (b) amortecimento temporal (mediana, média, P90 e fração $T=0$) por camada de saltos $h$.}
+    \label{fig:temporal}
+\end{figure}
+
+Por fim, o cruzamento com as datas reais de vulnerabilidades do OSV.dev (Figura~\ref{fig:osv}) valida o horizonte temporal de risco e evidencia o \textbf{Paradoxo do Pinning}. Considerando as $563$ vulnerabilidades com versão de introdução explícita ($v_{\mathrm{intro}} \neq 0$), a janela real entre introdução e correção apresenta mediana de \textbf{$491{,}0$~dias} ($\approx 16$~meses; $464$d em \emph{Critical} e $639{,}5$d em \emph{High}), com $90{,}0\%$ dos \emph{patches} publicados antes da divulgação pública (mediana $-8{,}0$~dias). Entretanto, como ilustra a Figura~\ref{fig:osv}b, a mesma barreira de \emph{pinning/capping} que evita quebras em $t = 0$ atrasa simetricamente a adoção de correções de segurança: o caso extremo é \textbf{\pkg{pyasn1}} ($9/9$ CVEs \emph{High/Critical}, $84$ dependentes), que protege $92{,}9\%$ de sua cadeia contra quebras instantâneas, mas impõe um \textbf{atraso mediano de $102{,}2$~dias} ($> 3$~meses) para a propagação de atualizações/correções através dos pacotes lentos que travam sua versão.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig08_validacao_osv_paradoxo_pinning.pdf}
+    \caption{Validação histórica e trade-off temporal: (a) janelas reais de exposição de CVEs no OSV.dev ($v_{\mathrm{intro}} \neq 0$) por severidade; (b) Paradoxo do Pinning em pacotes vulneráveis ($\geq 15$ dependentes), relacionando proteção em $t=0$ e atraso mediano de atualização (escala log).}
+    \label{fig:osv}
+\end{figure}
+
+\subsection{Eixo 3: Comunidades, Cartografia Inter-Módulos e Homofilia}
+
+O algoritmo de Louvain ($\text{res}=1{,}0$) particiona o LWCC de $G_{\mathrm{mand}}$ em \textbf{$21$ comunidades} com Modularidade \textbf{$Q = 0{,}5742$}, altamente significativa frente ao \emph{Configuration Model} nulo ($0{,}3885 \pm 0{,}0018$, $z = +105{,}6$) e superior a \emph{Greedy Modularity} ($Q = 0{,}5323$, $25$ módulos) e \emph{Label Propagation} ($Q = 0{,}3435$, $104$ módulos). O alinhamento com os domínios oficiais do PyPI é fortemente não-aleatório ($\mathrm{NMI} = 0{,}1667$ vs.\ nulo $0{,}0186$, $z = +54{,}5$, $p = 0{,}005$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig09_composicao_comunidades.pdf}
+    \caption{Eixo~3: (a) composição de domínios oficiais nas Top~8 comunidades Louvain; (b) cartografia funcional de Guimer{\`a}--Amaral ($P_i \times z_i$) separando \emph{hubs} provinciais, conectores e globais.}
+    \label{fig:comunidades}
+\end{figure}
+
+A Figura~\ref{fig:comunidades}a e o mapa ForceAtlas2 do núcleo $k$-core $\geq 4$ (Figura~\ref{fig:fa2_comm}) evidenciam sub-ecossistemas temáticos bem delineados que exibem \textbf{culturas de governança temporal radicalmente distintas}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{C7 (Google Cloud / gRPC: \pkg{protobuf}, \pkg{google-auth}, \pkg{grpcio}, $n=77$)} e \textbf{C6 (Observabilidade: \pkg{opentelemetry-*}, $n=80$)} apresentam pureza \emph{Cloud/DevOps} superior a $70\%$, baixa prevalência de CVEs ($\approx 9\%$) e apenas \textbf{$19{,}6\%$ e $23{,}0\%$ de arestas \pkg{unpinned}} ($\sim 80\%$ blindadas por \emph{cap/pin});
+    \item \textbf{C3 (Ciência de Dados \& IA: \pkg{numpy}, \pkg{packaging}, \pkg{pyyaml}, $n=152$, pureza $65{,}6\%$)} e \textbf{C9 (Jupyter, $n=60$)} mantêm $74{,}5\%$ e \textbf{$86{,}7\%$ de arestas \pkg{unpinned}}, enquanto \textbf{C4 (\pkg{idna}, \pkg{requests}, \pkg{pydantic-core}, $n=149$)} concentra a maior incidência de vulnerabilidades ($28{,}2\%$ dos pacotes com CVEs).
+\end{itemize}
+
+Na cartografia de Guimer{\`a}--Amaral (Figura~\ref{fig:comunidades}b), destacam-se os \textbf{Hubs Globais ($R7$, $P_i \geq 0{,}75$)} --- \pkg{typing-extensions} ($z_i=11{,}80, P_i=0{,}827$), \pkg{packaging} ($P_i=0{,}794$) e \pkg{python-dateutil} ($P_i=0{,}773$) --- que irrigam transversalmente todo o grafo, em contraste com \textbf{Hubs Provinciais ($R5$, $P_i < 0{,}30$)} como \pkg{numpy} ($z_i=8{,}84, P_i=0{,}282$) e \pkg{pytest} ($P_i=0{,}237$), cuja influência concentra-se fortemente dentro de seus respectivos módulos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figuras/fig10_rede_forceatlas2_comunidades.pdf}
+    \caption{Mapa topológico do núcleo do PyPI ($k$-core $\geq 4$, $492$ nós, $2.387$ arestas) projetado com ForceAtlas2 e colorido pelas Top~8 comunidades Louvain (tamanho proporcional a $\log(\text{alcance transitivo} + 1)$).}
+    \label{fig:fa2_comm}
+\end{figure}
+
+Os testes de permutação de homofilia (Tabela~\ref{tab:homofilia}) revelam duas dinâmicas complementares de grande relevância prática:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Barreira legal de licenças:} há homofilia estatisticamente significativa entre licenças permissivas e \emph{copyleft} ($r = +0{,}1114$, $z = +7{,}54$, $p = 0{,}005$). Na matriz de mistura direcionada, pacotes permissivos dependem de outros permissivos em $96{,}82\%$ das arestas e de \emph{copyleft} em apenas \textbf{$2{,}18\%$ ($81$ arestas)}, enquanto pacotes \emph{copyleft} conectam-se a outros \emph{copyleft} \textbf{$5{,}2\times$ mais ($11{,}33\%$)}, imprimindo na topologia da rede a barreira jurídica contra contágio de licenças GPL/AGPL.
+    \item \textbf{Dispersão não-homofílica de vulnerabilidades:} a homofilia de \pkg{has\_cve} \textbf{não é significativa} ($r = +0{,}0197$, $z = +1{,}32$, $p = 0{,}164$). Como confirma visualmente a Figura~\ref{fig:fa2_risco}, os pacotes vulneráveis não se isolam em um único nicho: permeiam todas as regiões do núcleo, explicando estruturalmente como $17{,}3\%$ de bibliotecas com CVEs conseguem expor $51{,}8\%$ do ecossistema.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Resultados de homofilia de atributos em $G_{\mathrm{mand}}$ (testes bilaterais com $200$ permutações aleatórias).}
+\label{tab:homofilia}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Atributo Avaliado} & \textbf{Escopo ($n$ nós)} & \textbf{$r$ Empírico} & \textbf{$z$-score} & \textbf{$p$-valor emp.} \\
+\midrule
+Domínio Temático (PyPI) & Classificados ($1.266$) & $+0{,}2916$ & $+29{,}89$ & $0{,}0050$ \\
+Licença (Permissiva vs.\ Copyleft) & Conhecidas ($1.537$) & $+0{,}1114$ & $+7{,}54$ & $0{,}0050$ \\
+Vulnerabilidade (\pkg{has\_cve}) & Completo ($1.596$) & $+0{,}0197$ & $+1{,}32$ & $0{,}1642$ (n.s.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figuras/fig11_rede_forceatlas2_risco.pdf}
+    \caption{Mesmo layout ForceAtlas2 do núcleo ($k$-core $\geq 4$, $492$ nós) colorido por exposição a vulnerabilidades e criticidade estrutural, ilustrando a dispersão não-homofílica de \emph{hubs} vulneráveis por todo o ecossistema.}
+    \label{fig:fa2_risco}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+% 5. CONCLUSÃO E TRABALHOS FUTUROS
+% ---------------------------------------------------------------------------
+\section{Conclusão e Trabalhos Futuros}
+
+Este trabalho demonstrou que o núcleo produtivo do PyPI organiza-se como uma rede complexa de cauda ultrapesada ($\hat{\gamma}_{\mathrm{in}} = 1{,}98$), altamente modular ($Q = 0{,}574$), quase acíclica ($0{,}81\%$ de nós em ciclos) e fortemente assimétrica quanto à resiliência: robusta frente a falhas aleatórias ($R = 0{,}349$), mas $4{,}0\times$ mais vulnerável a ataques direcionados aos \emph{hubs} ($R = 0{,}086$), nos quais apenas $1\%$ dos pacotes derruba $54{,}1\%$ de toda a rede em cascata. A integração de metadados reais revelou três conclusões práticas essenciais para a engenharia e segurança de software:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Dependências ocultas e concentração nuclear de risco:} auditorias limitadas a dependências diretas ignoram gargalos de $2^\circ$ e $3^\circ$ níveis como \pkg{pycparser} ($195\times$ de amplificação), \pkg{idna} e \pkg{charset-normalizer}, enquanto quase metade ($46{,}2\%$) do núcleo $k_{\max}=7$ concentra histórico de CVEs que, por não serem homofílicas, expõem $51{,}8\%$ do ecossistema obrigatório;
+    \item \textbf{Heterogeneidade temporal e amortecimento em saltos:} a queda de uma biblioteca-chave não é uniforme no tempo --- $63{,}3\%$ das arestas obrigatórias propagam instantaneamente, mas tetos de versão (\pkg{capped}) em intermediários estratégicos como \pkg{requests} protegem $92\%$--$98\%$ da cadeia contra quebras \emph{major} imediatas, e cada camada adicional de saltos age como um filtro passa-baixa reduzindo a fração de queda instantânea de $71\%$ para $16\%$;
+    \item \textbf{Paradoxo do \emph{Pinning}:} travar versões protege contra quebras em $t=0$ (como \pkg{pydantic-core}, $95\%$ protegido até em \emph{minor/patch}), mas impõe atrasos de semanas a meses na chegada de correções de segurança (exemplificado por \pkg{pyasn1}, com $102{,}2$~dias de atraso mediano). A estratégia ótima recomendada consiste em combinar \textbf{tetos superiores (\emph{capping})} em bibliotecas-ponte com \textbf{automação contínua de \emph{patches} de segurança} (como Dependabot/Renovate) para reduzir o atraso de remediação sem abrir mão da proteção contra quebras imediatas.
+\end{enumerate}
+
+Como trabalhos futuros, destaca-se a construção de uma rede temporal longitudinal reconstruindo \emph{snapshots} históricos anuais do PyPI (2018--2026) para medir a evolução do \emph{pinning} ao longo do tempo, bem como a incorporação de métricas de governança de código-fonte (OpenSSF Scorecard e fator de ônibus / número de mantenedores ativos no GitHub) para refinar o Índice de Risco Sistêmico.
+
+% ---------------------------------------------------------------------------
+% REFERÊNCIAS
+% ---------------------------------------------------------------------------
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+
+\end{document}
